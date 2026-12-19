@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGTET 2026–27 | शिक्षक पात्रता परीक्षा अभ्यास केंद्र</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7fb;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#dbe4f0;
+    --primary:#1d4ed8;--primary-d:#1e3a8a;--primary-l:#eff6ff;
+    --teal:#0f766e;--teal-l:#f0fdfa;
+    --green:#047857;--green-l:#ecfdf5;
+    --amber:#b45309;--amber-l:#fffbeb;
+    --purple:#6d28d9;--purple-l:#f5f3ff;
+    --red:#dc2626;--red-l:#fef2f2;
+    --fs:16px;--radius:16px;--shadow:0 6px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{font-size:var(--fs)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+  button,select,input{font-family:inherit;font-size:inherit}
+  .hidden{display:none!important}
+  .topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:4px 0;color:var(--ink);text-align:left}
+  .brand-badge{background:var(--primary-d);color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;font-size:.9rem;letter-spacing:.4px}
+  .brand-title{font-weight:800;font-size:1.02rem;line-height:1.2}
+  .brand-sub{font-size:.75rem;color:var(--muted);font-weight:500}
+  .nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.86rem;transition:.15s}
+  .chip-btn:hover{background:#f1f5f9}
+  .chip-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .font-group{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .font-group button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-weight:700;font-size:.84rem;border-right:1px solid var(--line)}
+  .font-group button:last-child{border-right:0}
+  .font-group button:hover{background:#f1f5f9}
+  main{flex:1;max-width:1180px;width:100%;margin:0 auto;padding:24px 16px 40px}
+  .hero{text-align:center;max-width:740px;margin:8px auto 28px}
+  .hero-tag{display:inline-block;background:var(--primary-l);color:var(--primary-d);font-weight:800;padding:5px 14px;border-radius:999px;font-size:.88rem;margin-bottom:10px}
+  .hero h1{margin:0 0 8px;font-size:2rem;line-height:1.25;color:var(--ink)}
+  .hero p{margin:0;color:var(--muted);font-size:1.05rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .step-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-left:6px solid var(--teal);margin-bottom:22px;background:linear-gradient(135deg,#ffffff 0%,var(--teal-l) 100%)}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:8px}
+  .pill-teal{background:#ccfbf1;color:var(--teal)}
+  .pill-blue{background:#dbeafe;color:var(--primary-d)}
+  .pill-purple{background:#ede9fe;color:var(--purple)}
+  .pill-green{background:#d1fae5;color:var(--green)}
+  .pill-amber{background:#fef3c7;color:var(--amber)}
+  .pill-red{background:#fee2e2;color:var(--red)}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .exam-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-top:5px solid var(--primary)}
+  .exam-card.p2{border-top-color:var(--purple)}
+  .exam-card.sci{border-top-color:var(--green)}
+  .exam-card.ss{border-top-color:var(--amber)}
+  .exam-card h2{margin:0;font-size:1.4rem}
+  .exam-card .meta{color:var(--muted);font-size:.95rem;margin:4px 0 0}
+  .btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:.96rem;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-purple{background:var(--purple);color:#fff}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-amber{background:var(--amber);color:#fff}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ghost{background:#f1f5f9;color:var(--ink);border:1px solid var(--line)}
+  .btn-outline{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn-sm{padding:8px 14px;font-size:.86rem;border-radius:10px}
+  .back-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  .sec-chip{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.84rem;font-weight:600}
+  .mode-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:12px 16px;border-radius:12px;margin-bottom:18px}
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .set-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 12px rgba(15,23,42,.04)}
+  .set-card h3{margin:0;font-size:1.1rem}
+  .set-info{font-size:.82rem;color:var(--muted)}
+  /* Mouse Lab */
+  .mouse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .mouse-box{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  .hover-arena{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:14px 0}
+  .hover-dot{width:64px;height:64px;border-radius:50%;background:#e0f2fe;border:3px solid #38bdf8;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:.2s;cursor:pointer;user-select:none}
+  .hover-dot.done{background:#dcfce7;border-color:#22c55e;transform:scale(1.06)}
+  .click-arena{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 0}
+  .click-num{height:54px;border-radius:12px;border:2px solid var(--line);background:#f8fafc;font-weight:800;font-size:1.15rem;cursor:pointer}
+  .click-num.next{border-color:var(--primary);background:var(--primary-l);color:var(--primary-d)}
+  .click-num.done{background:#dcfce7;border-color:#22c55e;color:var(--green)}
+  .scroll-box{height:160px;overflow-y:auto;border:2px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc}
+  /* CBT Exam */
+  .exam-top{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .timer{font-weight:800;font-size:1.15rem;background:var(--primary-l);color:var(--primary-d);padding:6px 14px;border-radius:10px;font-variant-numeric:tabular-nums}
+  .timer.warn{background:var(--red-l);color:var(--red)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+  .tab{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer;font-size:.9rem;color:var(--muted)}
+  .tab.active{background:var(--primary-d);color:#fff;border-color:var(--primary-d)}
+  .exam-layout{display:grid;grid-template-columns:1fr 310px;gap:16px;align-items:start}
+  @media(max-width:920px){.exam-layout{grid-template-columns:1fr}}
+  .q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .passage-box{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:10px;padding:14px;margin-bottom:16px;max-height:220px;overflow-y:auto;white-space:pre-line;font-size:.94rem}
+  .q-stem{font-size:1.1rem;font-weight:700;margin:0 0 16px;line-height:1.5}
+  .opt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .opt-btn{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 16px;min-height:54px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:1rem;transition:.12s}
+  .opt-btn:hover{border-color:#93c5fd;background:#f8fafc}
+  .opt-btn.selected{border-color:var(--primary);background:var(--primary-l);font-weight:600}
+  .opt-letter{min-width:34px;height:34px;border-radius:50%;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+  .opt-btn.selected .opt-letter{background:var(--primary);color:#fff}
+  .exam-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+  .pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+  .pal-btn{height:42px;border-radius:10px;border:1px solid var(--line);background:#f1f5f9;font-weight:700;cursor:pointer;font-size:.9rem;position:relative}
+  .pal-btn.cur{outline:3px solid #0f172a;outline-offset:1px}
+  .pal-btn.not-ans{background:#ef4444;color:#fff;border-color:#dc2626}
+  .pal-btn.ans{background:#16a34a;color:#fff;border-color:#15803d}
+  .pal-btn.rev{background:#7c3aed;color:#fff;border-color:#6d28d9}
+  .pal-btn.ans-rev{background:#7c3aed;color:#fff;border-color:#6d28d9}
+  .pal-btn.ans-rev::after{content:'';position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-radius:50%;background:#22c55e;border:1px solid #fff}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.78rem;color:var(--muted)}
+  .leg-item{display:flex;align-items:center;gap:6px}
+  .leg-dot{width:16px;height:16px;border-radius:4px;display:inline-block;flex-shrink:0}
+  /* Results & Progress */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .kpi .val{font-size:1.6rem;font-weight:800;color:var(--primary-d)}
+  .kpi .lbl{font-size:.82rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f8fafc;font-weight:700}
+  .table-wrap{overflow-x:auto}
+  .rev-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+  .rev-card.correct{border-left:5px solid var(--green)}
+  .rev-card.wrong{border-left:5px solid var(--red)}
+  .rev-card.skip{border-left:5px solid #94a3b8}
+  .exp-box{margin-top:10px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px 12px;font-size:.92rem}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+  .modal{background:#fff;border-radius:16px;padding:24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  footer{text-align:center;padding:16px;color:#64748b;font-size:.76rem;border-top:1px solid var(--line);background:#fff;margin-top:auto}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" onclick="goHome()">
+      <span class="brand-badge">CGTET</span>
+      <span>
+        <span class="brand-title">CGTET 2026–27</span><br>
+        <span class="brand-sub">शिक्षक पात्रता परीक्षा अभ्यास केंद्र</span>
+      </span>
+    </button>
+    <div class="nav-actions">
+      <button class="chip-btn" id="btn-tts" onclick="toggleTTS()">🔊 आवाज़ में पढ़ें</button>
+      <div class="font-group" title="अक्षर का आकार बदलें">
+        <button onclick="setFont(-0.08)">अ-</button>
+        <button onclick="setFont(0,true)">अ</button>
+        <button onclick="setFont(0.08)">अ+</button>
+      </div>
+      <button class="chip-btn" onclick="openProgress()">📊 मेरी प्रगति</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="hero">
+      <span class="hero-tag">CGTET 2026–27</span>
+      <h1>शिक्षक पात्रता परीक्षा अभ्यास केंद्र</h1>
+      <p>पहले माउस का अभ्यास करें, फिर अपनी परीक्षा चुनें।</p>
+    </div>
+
+    <div class="card step-card">
+      <div>
+        <span class="pill pill-teal" id="mouse-badge">Step 1 · 0/4 पूर्ण</span>
+        <h2 style="margin:0 0 4px">🖱️ माउस चलाना सीखें</h2>
+        <p style="margin:0;color:var(--muted)">Hover, Click, Select and Scroll के चार अभ्यास।</p>
+      </div>
+      <button class="btn btn-teal" onclick="openMouse()">अभ्यास शुरू करें →</button>
+    </div>
+
+    <div class="home-grid">
+      <div class="card exam-card">
+        <div>
+          <span class="pill pill-blue">Paper I</span>
+          <h2>📘 Primary</h2>
+          <p class="meta"><strong>कक्षा 1–5</strong></p>
+          <p class="meta">5 sections · 10 mock sets</p>
+        </div>
+        <button class="btn btn-primary" onclick="openPaper1Hub()">Open Primary →</button>
+      </div>
+
+      <div class="card exam-card p2">
+        <div>
+          <span class="pill pill-purple">Paper II</span>
+          <h2>📚 Upper Primary</h2>
+          <p class="meta"><strong>कक्षा 6–8</strong></p>
+          <p class="meta">Subject stream selection</p>
+        </div>
+        <button class="btn btn-purple" onclick="openPaper2Streams()">Open Upper Primary →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOUSE PRACTICE -->
+  <section id="view-mouse" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">← मुख्य पृष्ठ</button>
+      <span class="pill pill-teal" id="mouse-top-status">0/4 अभ्यास पूर्ण</span>
+    </div>
+    <h1 style="margin:0 0 6px">🖱️ माउस चलाना सीखें</h1>
+    <p style="color:var(--muted);margin:0 0 18px">परीक्षा में कंप्यूटर माउस का उपयोग आसान बनाने के लिए इन चारों सरल अभ्यासों को पूरा करें।</p>
+
+    <div class="mouse-grid">
+      <div class="card mouse-box">
+        <div>
+          <span class="pill pill-blue" id="m1-pill">अभ्यास 1: Hover</span>
+          <h3 style="margin:0 0 4px">माउस ऊपर ले जाएँ</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">क्लिक करने की ज़रूरत नहीं—सभी 5 गोलों पर माउस घुमाएँ।</p>
+          <div class="hover-arena" id="hover-arena"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="initMouse()">फिर से करें</button>
+      </div>
+
+      <div class="card mouse-box">
+        <div>
+          <span class="pill pill-blue" id="m2-pill">अभ्यास 2: Click</span>
+          <h3 style="margin:0 0 4px">क्रम से क्लिक करें</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">1 से 8 तक संख्याओं को एक-एक करके क्लिक करें।</p>
+          <div class="click-arena" id="click-arena"></div>
+        </div>
+        <div id="m2-msg" style="font-size:.88rem;font-weight:700;color:var(--green)"></div>
+      </div>
+
+      <div class="card mouse-box">
+        <div>
+          <span class="pill pill-blue" id="m3-pill">अभ्यास 3: Select</span>
+          <h3 style="margin:0 0 4px">सही विकल्प चुनें</h3>
+          <p style="margin:0 0 8px;font-weight:700">भारत की राजधानी कौन-सी है?</p>
+          <div id="m3-opts" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="checkMouseSelect()">चुनकर जांचें</button>
+      </div>
+
+      <div class="card mouse-box">
+        <div>
+          <span class="pill pill-blue" id="m4-pill">अभ्यास 4: Scroll</span>
+          <h3 style="margin:0 0 4px">नीचे खिसकाएँ (Scroll)</h3>
+          <p style="margin:0 0 8px;color:var(--muted);font-size:.9rem">इस डिब्बे को नीचे स्क्रॉल करें और सबसे नीचे का हरा बटन दबाएँ।</p>
+          <div class="scroll-box" id="scroll-box">
+            <p>कंप्यूटर आधारित परीक्षा (CBT) में बड़े गद्यांश या प्रश्न को पूरा पढ़ने के लिए स्क्रॉल बार को ऊपर-नीचे खिसकाना पड़ता है।</p>
+            <p>माउस के बीच में लगे छोटे पहिये (Scroll Wheel) को अपनी ओर घुमाने से स्क्रीन नीचे जाती है।</p>
+            <p>हर प्रश्न के बाद नीचे <strong>“सहेजें और अगला”</strong> बटन दबाना न भूलें ताकि आपका उत्तर सुरक्षित हो सके।</p>
+            <p>किसी भी प्रश्न को छोड़कर आगे बढ़ने पर भी आप दायीं ओर बने नंबर पैलेट से कभी भी उस प्रश्न पर लौट सकते हैं।</p>
+            <p>गलत उत्तर पर कोई अंक नहीं कटता, इसलिए सभी प्रश्न हल करने का प्रयास करें।</p>
+            <div style="text-align:center;margin-top:12px">
+              <button class="btn btn-green btn-sm" onclick="doneMouse(4)">✓ स्क्रॉल अभ्यास पूर्ण</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPER 1 HUB -->
+  <section id="view-p1-hub" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">← मुख्य पृष्ठ</button>
+      <span class="pill pill-blue">Paper I · Primary (कक्षा 1–5)</span>
+    </div>
+    <h1 style="margin:0 0 4px">📘 Paper I — प्राथमिक स्तर (कक्षा 1–5)</h1>
+    <p style="margin:0;color:var(--muted)">आधिकारिक CGTET 2026–27 पाठ्यक्रम पर आधारित 10 मॉक सेट (5 विषय · प्रत्येक में 20 प्रश्न = 100 प्रश्न / सेट)।</p>
+    <div class="sec-chips">
+      <span class="sec-chip">1. बाल विकास एवं शिक्षाशास्त्र (20)</span>
+      <span class="sec-chip">2. भाषा-1: हिन्दी (20)</span>
+      <span class="sec-chip">3. भाषा-2: अंग्रेज़ी (20)</span>
+      <span class="sec-chip">4. गणित (20)</span>
+      <span class="sec-chip">5. पर्यावरण अध्ययन (20)</span>
+    </div>
+    <div class="mode-bar">
+      <strong>अभ्यास मोड:</strong>
+      <button class="chip-btn active" id="p1-mode-timed" onclick="setMode('timed')">⏱ समयबद्ध (100 मिनट)</button>
+      <button class="chip-btn" id="p1-mode-free" onclick="setMode('free')">🧘 आरामदायक (बिना समय-सीमा)</button>
+    </div>
+    <div class="sets-grid" id="p1-sets"></div>
+  </section>
+
+  <!-- PAPER 2 STREAM SELECT -->
+  <section id="view-p2-streams" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">← मुख्य पृष्ठ</button>
+      <span class="pill pill-purple">Paper II · Upper Primary (कक्षा 6–8)</span>
+    </div>
+    <h1 style="margin:0 0 6px">📚 Paper II — विषय वर्ग चुनें</h1>
+    <p style="margin:0 0 20px;color:var(--muted)">उच्च प्राथमिक स्तर (कक्षा 6–8) के लिए दोनों परीक्षा धाराओं के अलग-अलग अभ्यास केंद्र हैं।</p>
+    <div class="home-grid">
+      <div class="card exam-card sci">
+        <div>
+          <span class="pill pill-green">Stream A · गणित एवं विज्ञान</span>
+          <h2>🔬 गणित एवं विज्ञान</h2>
+          <p class="meta">5 खंड · प्रत्येक में 20 प्रश्न (100 प्रश्न / सेट) · 10 मॉक सेट</p>
+          <div class="sec-chips">
+            <span class="sec-chip">बाल विकास (11–14 वर्ष)</span>
+            <span class="sec-chip">हिन्दी</span>
+            <span class="sec-chip">English (Prose + Poem)</span>
+            <span class="sec-chip">गणित</span>
+            <span class="sec-chip">विज्ञान</span>
+          </div>
+        </div>
+        <button class="btn btn-green" onclick="openPaper2Hub('p2_ms')">गणित एवं विज्ञान खोलें →</button>
+      </div>
+
+      <div class="card exam-card ss">
+        <div>
+          <span class="pill pill-amber">Stream B · सामाजिक विज्ञान</span>
+          <h2>🌍 सामाजिक विज्ञान</h2>
+          <p class="meta">4 खंड · 10 मॉक सेट (छत्तीसगढ़ विशेष व शिक्षाशास्त्र सहित)</p>
+          <div class="sec-chips">
+            <span class="sec-chip">बाल विकास (11–14 वर्ष)</span>
+            <span class="sec-chip">हिन्दी</span>
+            <span class="sec-chip">English (Prose + Poem)</span>
+            <span class="sec-chip">सामाजिक विज्ञान (सभी 13 इकाइयाँ)</span>
+          </div>
+        </div>
+        <button class="btn btn-amber" onclick="openPaper2Hub('p2_ss')">सामाजिक विज्ञान खोलें →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPER 2 HUB -->
+  <section id="view-p2-hub" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="openPaper2Streams()">← विषय वर्ग बदलें</button>
+      <span class="pill pill-purple" id="p2-hub-pill">Paper II</span>
+    </div>
+    <h1 id="p2-hub-title" style="margin:0 0 4px"></h1>
+    <p id="p2-hub-desc" style="margin:0;color:var(--muted)"></p>
+    <div class="sec-chips" id="p2-hub-chips"></div>
+    <div class="mode-bar">
+      <strong>अभ्यास मोड:</strong>
+      <button class="chip-btn active" id="p2-mode-timed" onclick="setMode('timed')">⏱ समयबद्ध</button>
+      <button class="chip-btn" id="p2-mode-free" onclick="setMode('free')">🧘 आरामदायक (बिना समय-सीमा)</button>
+    </div>
+    <div class="sets-grid" id="p2-sets"></div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="view-instructions" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="exitToHub()">← वापस जाएँ</button>
+    </div>
+    <div class="card">
+      <span class="pill pill-blue" id="ins-badge"></span>
+      <h1 id="ins-title" style="margin:0 0 8px"></h1>
+      <p id="ins-meta" style="margin:0 0 16px;color:var(--muted)"></p>
+      <div class="table-wrap"><table id="ins-table"></table></div>
+      <h3>महत्वपूर्ण निर्देश</h3>
+      <ul style="padding-left:20px;line-height:1.7">
+        <li>प्रत्येक प्रश्न के <strong>4 विकल्प</strong> हैं जिनमें से केवल <strong>1 उत्तर सही</strong> है।</li>
+        <li><strong>कोई ऋणात्मक अंक (Negative Marking) नहीं है।</strong> इसलिए सभी प्रश्न हल करने का प्रयास करें।</li>
+        <li>उत्तीर्ण मानदंड: सामान्य वर्ग <strong>60%</strong> तथा आरक्षित वर्ग (SC/ST/OBC-NCL/दिव्यांग) <strong>50%</strong>।</li>
+        <li>उत्तर चुनकर <strong>“सहेजें और अगला”</strong> पर क्लिक करें ताकि उत्तर हरा (सुरक्षित) हो जाए।</li>
+      </ul>
+      <div class="legend" style="max-width:520px;margin:12px 0 18px">
+        <div class="leg-item"><span class="leg-dot" style="background:#f1f5f9;border:1px solid var(--line)"></span>देखा नहीं गया</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#ef4444"></span>उत्तर नहीं दिया</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#16a34a"></span>उत्तर दिया गया</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>समीक्षा हेतु चिह्नित</div>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:10px;cursor:pointer;margin-bottom:16px">
+        <input type="checkbox" id="ins-agree" style="width:20px;height:20px">
+        <span>मैंने सभी निर्देश पढ़ लिए हैं और मैं परीक्षा शुरू करने के लिए तैयार हूँ।</span>
+      </label>
+      <button class="btn btn-green" onclick="beginExam()">🚀 परीक्षा शुरू करें</button>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="view-exam" class="hidden">
+    <div class="exam-top">
+      <div>
+        <strong id="ex-title"></strong>
+        <div style="font-size:.82rem;color:var(--muted)" id="ex-sub"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="timer" id="ex-timer">00:00</span>
+        <button class="chip-btn" id="btn-pause" onclick="togglePause()">⏸ रोकें</button>
+        <button class="btn btn-red btn-sm" onclick="askSubmit()">सबमिट करें</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="ex-tabs"></div>
+
+    <div class="exam-layout">
+      <div class="card">
+        <div class="q-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong id="q-num">प्रश्न 1</strong>
+            <span class="pill pill-blue" style="margin:0" id="q-unit"></span>
+            <span class="pill" style="margin:0" id="q-diff"></span>
+          </div>
+          <span style="font-size:.82rem;color:var(--muted)">+1 अंक · कोई नेगेटिव नहीं</span>
+        </div>
+        <div id="q-passage" class="passage-box hidden"></div>
+        <p id="q-stem" class="q-stem"></p>
+        <div id="q-opts" class="opt-list"></div>
+        <div class="exam-foot">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="prevQ()">← पिछला</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearResp()">उत्तर हटाएँ</button>
+            <button class="btn btn-purple btn-sm" onclick="markReviewNext()">समीक्षा व अगला</button>
+          </div>
+          <button class="btn btn-green" onclick="saveNext()">सहेजें और अगला →</button>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin:0 0 6px" id="pal-title">प्रश्न पैलेट</h3>
+        <div id="pal-stats" style="font-size:.84rem;color:var(--muted)"></div>
+        <div class="pal-grid" id="pal-grid"></div>
+        <div class="legend">
+          <div class="leg-item"><span class="leg-dot" style="background:#f1f5f9;border:1px solid var(--line)"></span>देखा नहीं</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#ef4444"></span>बिना उत्तर</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#16a34a"></span>उत्तर दिया</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>समीक्षा</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="exitToHub()">← मॉक सेट्स पर वापस</button>
+      <button class="btn btn-primary btn-sm" onclick="openProgress()">📊 कुल प्रगति देखें</button>
+    </div>
+    <div class="card">
+      <span class="pill pill-green" id="res-status"></span>
+      <h1 id="res-title" style="margin:4px 0 6px">परिणाम विश्लेषण</h1>
+      <div class="kpi-grid" id="res-kpis"></div>
+      <h3>विषयवार प्रदर्शन</h3>
+      <div class="table-wrap"><table id="res-sec-table"></table></div>
+      <h3>कठिनाई स्तर के अनुसार प्रदर्शन</h3>
+      <div class="table-wrap"><table id="res-diff-table"></table></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h2 style="margin:0">उत्तर कुंजी एवं व्याख्या</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="chip-btn active" id="rf-all" onclick="filterRev('all')">सभी</button>
+          <button class="chip-btn" id="rf-wrong" onclick="filterRev('wrong')">गलत</button>
+          <button class="chip-btn" id="rf-skip" onclick="filterRev('skip')">छोड़े गए</button>
+          <button class="chip-btn" id="rf-correct" onclick="filterRev('correct')">सही</button>
+        </div>
+      </div>
+      <div id="rev-list"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="view-progress" class="hidden">
+    <div class="back-row">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">← मुख्य पृष्ठ</button>
+      <button class="btn btn-red btn-sm" onclick="resetProgress()">डेटा रीसेट करें</button>
+    </div>
+    <div class="card">
+      <h1 style="margin:0 0 6px">📊 मेरी प्रगति</h1>
+      <p style="margin:0 0 14px;color:var(--muted)">आपका अभ्यास डेटा इसी ब्राउज़र (device) में सुरक्षित रहता है।</p>
+      <div class="kpi-grid" id="prog-kpis"></div>
+      <h3>हाल के प्रयास</h3>
+      <div class="table-wrap"><table id="prog-table"></table></div>
+    </div>
+  </section>
+</main>
+
+<!-- SUBMIT MODAL -->
+<div class="modal-bg hidden" id="submit-modal">
+  <div class="modal">
+    <h2 style="margin:0 0 8px">क्या आप परीक्षा सबमिट करना चाहते हैं?</h2>
+    <p id="submit-summary" style="color:var(--muted);margin:0 0 18px"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-ghost btn-sm" onclick="closeSubmit()">नहीं, वापस जाएँ</button>
+      <button class="btn btn-green btn-sm" onclick="finalizeExam()">हाँ, परिणाम देखें</button>
+    </div>
+  </div>
+</div>
+
+<footer>created by vaihbav11 · केवल अभ्यास हेतु (आधिकारिक DPI/SCERT पोर्टल नहीं)</footer>
+
+<script>
+// ========== HELPERS & STATE ==========
+const STORE_KEY = 'cgtet_2026_cbt_v2';
+let state = loadState();
+let fontScale = 1;
+let examMode = 'timed';
+let currentStream = 'p1';
+let currentSet = 1;
+let activeExam = null;
+let curSec = 0, curQ = 0;
+let timerId = null, paused = false, secsLeft = 0, elapsedSecs = 0;
+let speaking = false;
+let mouseClickNext = 1, mouseSelAns = -1;
+
+function loadState(){
+  try{
+    const d = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(d && typeof d==='object') return d;
+  }catch(e){}
+  return { mouse:{1:false,2:false,3:false,4:false}, attempts:[] };
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function esc(s){
+  return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function mulberry32(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rng){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(rng()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function makeOpts(ans, cands, rng){
+  const seen = new Set([String(ans)]);
+  const opts = [String(ans)];
+  for(const c of cands){
+    const s = String(c);
+    if(!seen.has(s) && opts.length<4){ seen.add(s); opts.push(s); }
+  }
+  let bump = 1;
+  while(opts.length<4){
+    const f = typeof ans==='number' ? ans + bump : ans + ' (' + bump + ')';
+    if(!seen.has(String(f))){ seen.add(String(f)); opts.push(String(f)); }
+    bump++;
+  }
+  const sh = shuffle(opts, rng);
+  return { o: sh, a: sh.indexOf(String(ans)) };
+}
+function pick(arr, rng){ return arr[Math.floor(rng()*arr.length)]; }
+function rInt(min,max,rng){ return min + Math.floor(rng()*(max-min+1)); }
+function gcd(a,b){ return b===0 ? a : gcd(b,a%b); }
+function diffLabel(d){ return d==='easy'?'आसान':(d==='hard'?'कठिन':'मध्यम'); }
+function diffPillClass(d){ return d==='easy'?'pill-green':(d==='hard'?'pill-red':'pill-amber'); }
+
+// ========== PASSAGES ==========
+const P1_PASSAGE_1 = `Read the passage carefully and answer the questions:
+In a small village in Chhattisgarh, children walked two kilometres every morning to reach their primary school. The school had only three classrooms, yet every wall was covered with colourful maps, clay models and charts made by the students themselves. Their teacher, Mrs. Meera, believed that children remember better when they touch, observe and build things rather than merely copy lines from the blackboard. Every Saturday, she organised a "Nature Walk" around the village pond so learners could notice birds, leaves and soil types firsthand.`;
+const P1_PASSAGE_2 = `Read the passage carefully and answer the questions:
+Clean drinking water is essential for healthy growth, especially for young school children. When water is stored in uncovered pots or near waste drains, harmful germs easily contaminate it and cause stomach infections. Boiling water or using a proper filter removes most impurities. Schools should encourage students to wash their hands with soap before meals and after using the toilet. Simple daily habits prevent absenteeism and help children stay active in the classroom.`;
+const P2_PROSE = `Read the prose passage carefully and answer the questions:
+Adolescence is a bridge between childhood and adulthood marked by rapid physical, emotional and intellectual changes. During these years, learners begin to question rules, compare perspectives and seek independence. Effective middle-school teachers do not dismiss such curiosity as indiscipline; instead, they guide discussions, assign collaborative projects and foster critical thinking. When students feel heard and respected, their intrinsic motivation rises sharply.`;
+const P2_POEM = `Read the poem carefully and answer the questions:
+The morning bell rings bright and clear,
+Calling young minds from far and near.
+With open books and eager eyes,
+We learn why rivers fall and rise.
+Each mistake is a stepping stone,
+No curious child walks all alone.`;
+
+// ========== CURATED QUESTION BANK (ALL OFFICIAL SYLLABUS UNITS) ==========
+const Q = {
+  p1_cdp: [
+    {d:'easy',u:'इकाई 1',q:'बाल विकास की अवस्थाओं का सही क्रम क्या है?',o:['शैशवावस्था → गर्भावस्था → बाल्यावस्था → किशोरावस्था','गर्भावस्था → शैशवावस्था → बाल्यावस्था → किशोरावस्था','बाल्यावस्था → शैशवावस्था → किशोरावस्था → गर्भावस्था','शैशवावस्था → बाल्यावस्था → गर्भावस्था → किशोरावस्था'],a:1,e:'विकास गर्भधारण से शुरू होकर शैशवावस्था, बाल्यावस्था और फिर किशोरावस्था की ओर बढ़ता है।'},
+    {d:'easy',u:'इकाई 1',q:'"प्रकृति बनाम पोषण" विवाद का संबंध किससे है?',o:['मौसम और जलवायु','आनुवंशिकता एवं वातावरण','भोजन एवं नींद','खेल एवं पढ़ाई'],a:1,e:'प्रकृति का अर्थ आनुवंशिकता (Heredity) और पोषण का अर्थ वातावरण (Environment) से है।'},
+    {d:'medium',u:'इकाई 1',q:'बच्चों का अवलोकन करते समय सबसे प्रामाणिक विधि कौन-सी है?',o:['केवल परीक्षा अंक देखना','केवल अभिभावकों की शिकायत सुनना','प्राकृतिक कक्षा व खेल स्थितियों में व्यवस्थित अवलोकन','अनुमान लगाना'],a:2,e:'स्वाभाविक वातावरण में नियमित अवलोकन बच्चे के वास्तविक व्यवहार को दर्शाता है।'},
+    {d:'medium',u:'इकाई 2',q:'सिर से पैर की ओर विकास का सिद्धांत क्या कहलाता है?',o:['समीपदूराभिमुख','शीर्षगामी (Cephalocaudal)','व्यक्तिगत भिन्नता','वर्तुलाकार विकास'],a:1,e:'शीर्षगामी विकास में बच्चा पहले सिर, फिर धड़ और अंत में पैरों पर नियंत्रण पाता है।'},
+    {d:'easy',u:'इकाई 2',q:'पेन्सिल पकड़ना और मोती पिरोना किस गत्यात्मक विकास का उदाहरण हैं?',o:['स्थूल गत्यात्मक कौशल','सूक्ष्म गत्यात्मक कौशल','नैतिक विकास','सामाजिक विकास'],a:1,e:'उँगलियों की छोटी मांसपेशियों के समन्वय को सूक्ष्म गत्यात्मक कौशल (Fine Motor Skill) कहते हैं।'},
+    {d:'easy',u:'इकाई 2',q:'बच्चे के सामाजीकरण की प्राथमिक संस्था कौन-सी है?',o:['विद्यालय','परिवार','मीडिया','बाज़ार'],a:1,e:'बच्चा सबसे पहले परिवार से भाषा, मूल्य और सामाजिक व्यवहार सीखता है।'},
+    {d:'medium',u:'इकाई 2',q:'कोहलबर्ग के अनुसार दंड से बचने के लिए आज्ञा मानना किस स्तर में आता है?',o:['पूर्व-पारंपरिक स्तर','पारंपरिक स्तर','उत्तर-पारंपरिक स्तर','अमूर्त स्तर'],a:0,e:'पूर्व-पारंपरिक स्तर में नैतिक निर्णय बाहरी दंड और पुरस्कार पर आधारित होते हैं।'},
+    {d:'easy',u:'इकाई 3',q:'जीन पियाजे के अनुसार "स्कीमा" क्या है?',o:['केवल रटना','ज्ञान व अनुभवों का संगठित मानसिक ढाँचा','दंड की नीति','खेल का मैदान'],a:1,e:'स्कीमा वे मानसिक संरचनाएँ हैं जिनमें बच्चा अपने अनुभवों और सूचनाओं को संग्रहित करता है।'},
+    {d:'medium',u:'इकाई 3',q:'नई जानकारी के अनुसार पुराने स्कीमा में संशोधन करना क्या कहलाता है?',o:['सम्मिलन (Assimilation)','समायोजन (Accommodation)','अनुबंधन','अनुकरण'],a:1,e:'जब बच्चा नई परिस्थिति के अनुसार अपनी पुरानी समझ को बदलता है, तो उसे समायोजन कहते हैं।'},
+    {d:'easy',u:'इकाई 3',q:'पियाजे की मूर्त संक्रियात्मक अवस्था किस आयु वर्ग में होती है?',o:['0–2 वर्ष','2–7 वर्ष','7–11 वर्ष','11–18 वर्ष'],a:2,e:'7 से 11 वर्ष की उम्र में बच्चा ठोस वस्तुओं के आधार पर तर्क और संरक्षण सीखता है।'},
+    {d:'medium',u:'इकाई 3',q:'वायगोत्स्की के "निकटस्थ विकास क्षेत्र (ZPD)" का अर्थ क्या है?',o:['बच्चे का घर','अकेले करने व मदद लेकर करने के कार्य के बीच का अंतर','पाठ्यक्रम का भार','परीक्षा का समय'],a:1,e:'ZPD वह क्षेत्र है जहाँ बच्चा वयस्क या सक्षम साथी की मदद से अधिक सीख सकता है।'},
+    {d:'easy',u:'इकाई 3',q:'सीखने में बच्चे को अस्थायी सहायता देना क्या कहलाता है?',o:['स्केफोल्डिंग (पाड़/मचान)','रटंत अधिगम','संतुलनीकरण','परीक्षण'],a:0,e:'वायगोत्स्की के अनुसार शुरुआती अस्थायी मदद (Scaffolding) बच्चे को स्वतंत्र बनाती है।'},
+    {d:'easy',u:'इकाई 3',q:'सीखने की प्रक्रिया में बच्चों की गलतियों को शिक्षक को कैसे देखना चाहिए?',o:['अपराध के रूप में','सीखने का एक सार्थक चरण मानकर','दंड का कारण मानकर','अनदेखा कर'],a:1,e:'गलतियाँ बताती हैं कि बच्चा कैसे सोच रहा है और कहाँ सुधार या मार्गदर्शन चाहिए।'},
+    {d:'medium',u:'इकाई 3',q:'रचनावादी कक्षा में शिक्षक की मुख्य भूमिका क्या होती है?',o:['केवल व्याख्यान देना','सुविधादाता (Facilitator) के रूप में मार्गदर्शन करना','रटवाना','मौन रहना'],a:1,e:'रचनावाद में बच्चा स्वयं ज्ञान का निर्माण करता है और शिक्षक सुविधादाता होता है।'},
+    {d:'easy',u:'इकाई 3',q:'आंतरिक अभिप्रेरणा का सबसे अच्छा उदाहरण कौन-सा है?',o:['चॉकलेट पाने हेतु पढ़ना','सजा के डर से पढ़ना','जानने की जिज्ञासा से स्वयं पढ़ना','अंक के लिए रटना'],a:2,e:'अंदर से उत्पन्न रुचि और जिज्ञासा सबसे टिकाऊ आंतरिक अभिप्रेरणा है।'},
+    {d:'easy',u:'इकाई 4',q:'डिस्लेक्सिया (Dyslexia) मुख्यतः किससे संबंधित कठिनाई है?',o:['चलने से','पढ़ने और वर्तनी से','केवल चित्र बनाने से','खेल से'],a:1,e:'डिस्लेक्सिया एक पठन संबंधी अधिगम अक्षमता है जिसमें अक्षरों व शब्दों को पढ़ने में समस्या होती है।'},
+    {d:'medium',u:'इकाई 4',q:'क्षति (Impairment), अक्षमता (Disability) और विकलांगता (Handicap) में "क्षति" का अर्थ है:',o:['सामाजिक बाधा','शारीरिक अंग या संरचना में हानि','विद्यालय में अनुपस्थिति','भाषा की विविधता'],a:1,e:'क्षति किसी अंग की संरचनात्मक या शारीरिक कमी है, जबकि अक्षमता कार्य करने की कठिनाई है।'},
+    {d:'easy',u:'इकाई 4',q:'शिक्षा का अधिकार अधिनियम (RTE 2009) किस आयु वर्ग के लिए है?',o:['3–6 वर्ष','6–14 वर्ष','14–18 वर्ष','6–11 वर्ष'],a:1,e:'RTE 2009 के तहत 6 से 14 वर्ष के सभी बच्चों को निःशुल्क एवं अनिवार्य शिक्षा का अधिकार है।'},
+    {d:'hard',u:'इकाई 4',q:'RTE अधिनियम 2009 की कौन-सी धारा बच्चों को शारीरिक दंड व मानसिक प्रताड़ना से रोकती है?',o:['धारा 10','धारा 17','धारा 24','धारा 29'],a:1,e:'RTE 2009 की धारा 17 के अनुसार किसी भी बच्चे को शारीरिक दंड या मानसिक प्रताड़ना देना निषिद्ध है।'},
+    {d:'medium',u:'इकाई 4',q:'शिक्षाक्रम (Curriculum) और पाठ्यक्रम (Syllabus) के बीच क्या संबंध है?',o:['दोनों समान हैं','पाठ्यक्रम, शिक्षाक्रम का एक भाग है','शिक्षाक्रम, पाठ्यक्रम का एक छोटा भाग है','दोनों में कोई संबंध नहीं'],a:1,e:'शिक्षाक्रम व्यापक है जिसमें सभी शैक्षिक व सह-पाठ्यचर्या गतिविधियाँ आती हैं; पाठ्यक्रम उसकी विषय-सूची है।'}
+  ],
+  p1_hi: [
+    {d:'easy',u:'इकाई 1',q:'निम्न में से अनुनासिक (चंद्रबिंदु) ध्वनि वाला सही शब्द कौन-सा है?',o:['अंगूर','चाँद','संबंध','पंडित'],a:1,e:'"चाँद" में मुख और नाक दोनों से हवा निकलती है, अतः चंद्रबिंदु (अनुनासिक) प्रयुक्त होता है।'},
+    {d:'easy',u:'इकाई 1',q:'"विद्यालय" का सही संधि-विच्छेद क्या है?',o:['विद्य + आलय','विद्या + आलय','विद्या + लय','विद + आलय'],a:1,e:'"विद्या + आलय" = विद्यालय, यह दीर्घ स्वर संधि का उदाहरण है।'},
+    {d:'medium',u:'इकाई 1',q:'"स्वागत" शब्द में कौन-सी संधि है?',o:['दीर्घ संधि','गुण संधि','यण संधि','विसर्ग संधि'],a:2,e:'"सु + आगत" में उ का व हो जाता है, जो यण स्वर संधि का नियम है।'},
+    {d:'medium',u:'इकाई 1',q:'"सज्जन" किस संधि का उदाहरण है?',o:['स्वर संधि','व्यंजन संधि','विसर्ग संधि','अयादि संधि'],a:1,e:'"सत् + जन" = सज्जन, त् के बाद ज आने पर त् का ज् होना व्यंजन संधि है।'},
+    {d:'easy',u:'इकाई 2',q:'स्रोत के आधार पर "अग्नि" किस प्रकार का शब्द है?',o:['तत्सम','तद्भव','देशज','विदेशी'],a:0,e:'संस्कृत के जो शब्द ज्यों के त्यों हिन्दी में आए हैं, वे तत्सम हैं। इसका तद्भव "आग" है।'},
+    {d:'easy',u:'इकाई 2',q:'"लोटा" और "पगड़ी" किस वर्ग के शब्द हैं?',o:['तत्सम','विदेशी','देशज','तद्भव'],a:2,e:'स्थानीय बोलियों व आम जनजीवन से उत्पन्न शब्द देशज कहलाते हैं।'},
+    {d:'easy',u:'इकाई 2',q:'"कमल" का पर्यायवाची शब्द कौन-सा नहीं है?',o:['पंकज','जलज','सरोज','वारिद'],a:3,e:'"वारिद" का अर्थ बादल होता है, जबकि पंकज, जलज और सरोज कमल के पर्याय हैं।'},
+    {d:'easy',u:'इकाई 2',q:'"अमृत" का सही विलोम शब्द क्या है?',o:['सुधा','विष','जल','मधुर'],a:1,e:'अमृत का विपरीतार्थक शब्द विष है।'},
+    {d:'easy',u:'इकाई 3',q:'"अभिमान" शब्द में कौन-सा उपसर्ग प्रयुक्त है?',o:['अ','अभि','मान','अन'],a:1,e:'मूल शब्द "मान" के आगे "अभि" उपसर्ग जोड़ने से अभिमान बना है।'},
+    {d:'medium',u:'इकाई 3',q:'"दशानन" शब्द में मुख्यतः कौन-सा समास है?',o:['द्विगु','द्वंद्व','बहुव्रीहि','अव्ययीभाव'],a:2,e:'दशानन का विशेष अर्थ "रावण" निकलता है, इसलिए यह बहुव्रीहि समास है।'},
+    {d:'easy',u:'इकाई 3',q:'"माता-पिता" किस समास का उदाहरण है?',o:['तत्पुरुष','द्वंद्व','कर्मधारय','द्विगु'],a:1,e:'दोनों पद प्रधान हों और बीच में "और" का लोप हो तो द्वंद्व समास होता है।'},
+    {d:'medium',u:'इकाई 3',q:'"जो कभी न मरे" वाक्यांश के लिए एक शब्द क्या है?',o:['अजर','अमर','अनंत','अविनाशी'],a:1,e:'जो कभी बूढ़ा न हो वह अजर और जो कभी न मरे वह अमर कहलाता है।'},
+    {d:'easy',u:'इकाई 4',q:'"मिठास" शब्द किस संज्ञा का उदाहरण है?',o:['व्यक्तिवाचक','जातिवाचक','भाववाचक','द्रव्यवाचक'],a:2,e:'गुण, दोष या भाव बताने वाले शब्द भाववाचक संज्ञा होते हैं।'},
+    {d:'medium',u:'इकाई 4',q:'"राम ने रावण को बाण से मारा।" में "बाण से" में कौन-सा कारक है?',o:['अपादान','करण','संप्रदान','कर्म'],a:1,e:'क्रिया करने के साधन के लिए "से" चिह्न करण कारक को दर्शाता है।'},
+    {d:'easy',u:'इकाई 5',q:'वाक्य के दो मुख्य अंग कौन-से होते हैं?',o:['कर्ता और क्रिया','उद्देश्य और विधेय','संज्ञा और सर्वनाम','स्वर और व्यंजन'],a:1,e:'जिसके बारे में कहा जाए वह उद्देश्य और जो कुछ कहा जाए वह विधेय है।'},
+    {d:'medium',u:'इकाई 6',q:'"नौ दो ग्यारह होना" मुहावरे का सही अर्थ है:',o:['गिनती सीखना','भाग जाना','एकत्र होना','झगड़ा करना'],a:1,e:'"नौ दो ग्यारह होना" एक प्रचलित मुहावरा है जिसका अर्थ तुरंत भाग जाना है।'},
+    {d:'easy',u:'इकाई 6',q:'"जैसी करनी वैसी भरनी" लोकोक्ति का अर्थ है:',o:['परिश्रम व्यर्थ है','कर्म के अनुसार ही फल मिलता है','सदा आराम करना','मित्र बदलना'],a:1,e:'यह लोकोक्ति बताती है कि व्यक्ति अपने कर्मों का परिणाम स्वयं भोगता है।'},
+    {d:'medium',u:'इकाई 7',q:'बच्चे विद्यालय आने से पहले क्या लेकर आते हैं?',o:['खाली स्लेट','अपनी मातृभाषा व अनुभवों की पूँजी','केवल वर्णमाला ज्ञान','कुछ नहीं'],a:1,e:'स्कूल आने से पहले बच्चे अपने घर-परिवेश से भाषा का व्यावहारिक उपयोग सीखकर आते हैं।'},
+    {d:'easy',u:'इकाई 8',q:'भाषा के चारों कौशल का स्वाभाविक क्रम क्या है?',o:['लिखना-पढ़ना-बोलना-सुनना','सुनना-बोलना-पढ़ना-लिखना','पढ़ना-सुनना-लिखना-बोलना','बोलना-लिखना-सुनना-पढ़ना'],a:1,e:'बच्चा पहले सुनता है, फिर बोलता, पढ़ता और अंत में लिखता है (L-S-R-W)।'},
+    {d:'medium',u:'इकाई 9',q:'भाषा मूल्यांकन का सबसे प्रभावी तरीका प्राथमिक स्तर पर कौन-सा है?',o:['केवल वार्षिक लिखित परीक्षा','पोर्टफोलियो एवं सतत अवलोकन','कठोर दंड','केवल रटंत जांच'],a:1,e:'पोर्टफोलियो बच्चे के भाषा सीखने की क्रमिक प्रगति का सजीव प्रमाण रखता है।'}
+  ],
+  p1_en: [
+    {d:'easy',u:'Passage 1',p:P1_PASSAGE_1,q:'How far did the children walk to reach their school?',o:['One kilometre','Two kilometres','Three kilometres','Five kilometres'],a:1,e:'गद्यांश के अनुसार बच्चे रोज़ दो किलोमीटर (two kilometres) पैदल चलकर स्कूल जाते थे।'},
+    {d:'easy',u:'Passage 1',p:P1_PASSAGE_1,q:'When did Mrs. Meera organise the "Nature Walk"?',o:['Every Monday','Every Friday','Every Saturday','Every Sunday'],a:2,e:'पाठ में स्पष्ट लिखा है कि वह हर शनिवार (Every Saturday) प्रकृति भ्रमण करवाती थीं।'},
+    {d:'medium',u:'Passage 1',p:P1_PASSAGE_1,q:'Which word in Passage 1 means "to watch carefully"?',o:['Copy','Observe','Walk','Cover'],a:1,e:'"Observe" का अर्थ ध्यानपूर्वक देखना या अवलोकन करना होता है।'},
+    {d:'medium',u:'Passage 1',p:P1_PASSAGE_1,q:'Choose the correct tense of the verb "walked" in the passage:',o:['Simple Present','Simple Past','Present Continuous','Future'],a:1,e:'"Walked" क्रिया का दूसरा रूप है, जो Simple Past Tense दर्शाता है।'},
+    {d:'medium',u:'Passage 1',p:P1_PASSAGE_1,q:'What is the opposite of "bright/colourful" in tone? Here, "merely" means:',o:['Always','Only / simply','Quickly','Rarely'],a:1,e:'"Merely" का अर्थ "केवल" या "मात्र" (only/simply) होता है।'},
+    {d:'easy',u:'Passage 2',p:P1_PASSAGE_2,q:'What can remove most impurities from drinking water?',o:['Leaving pots open','Boiling or using a filter','Keeping water near drains','Adding dust'],a:1,e:'गद्यांश बताता है कि पानी उबालने या फ़िल्टर करने से अधिकांश अशुद्धियाँ दूर होती हैं।'},
+    {d:'easy',u:'Passage 2',p:P1_PASSAGE_2,q:'When should students wash their hands with soap?',o:['Only at night','Before meals and after using the toilet','Once a week','After sleeping'],a:1,e:'भोजन से पहले और शौच के बाद साबुन से हाथ धोने से बीमारियाँ रुकती हैं।'},
+    {d:'medium',u:'Passage 2',p:P1_PASSAGE_2,q:'The word "essential" is closest in meaning to:',o:['Unnecessary','Very important','Dangerous','Costly'],a:1,e:'"Essential" का अर्थ आवश्यक या अत्यंत महत्वपूर्ण होता है।'},
+    {d:'medium',u:'Passage 2',p:P1_PASSAGE_2,q:'Choose the correct article: "___ proper filter keeps water safe."',o:['A','An','The','No article'],a:0,e:'व्यंजन ध्वनि से शुरू होने वाले एकवचन शब्द "proper filter" से पहले "A" आता है।'},
+    {d:'medium',u:'Passage 2',p:P1_PASSAGE_2,q:'Which part of speech is the word "healthy" in "healthy growth"?',o:['Noun','Verb','Adjective','Adverb'],a:2,e:'"Healthy" संज्ञा "growth" की विशेषता बता रहा है, अतः यह Adjective है।'},
+    {d:'easy',u:'Pedagogy',q:'Language "acquisition" happens mainly in a:',o:['Formal grammar test','Natural, meaningful environment','Silent room','Dictionary class'],a:1,e:'भाषा अर्जन (Acquisition) स्वाभाविक वातावरण में बिना औपचारिक नियमों के होता है।'},
+    {d:'easy',u:'Pedagogy',q:'Which two skills are called "receptive skills"?',o:['Speaking & Writing','Listening & Reading','Reading & Writing','Speaking & Listening'],a:1,e:'सुनना और पढ़ना ग्रहणशील कौशल (Receptive Skills) कहलाते हैं।'},
+    {d:'medium',u:'Pedagogy',q:'A multilingual classroom should be treated by the teacher as a:',o:['Serious burden','Valuable resource','Sign of failure','Punishment'],a:1,e:'बहुभाषिकता कक्षा के लिए बाधा नहीं बल्कि एक समृद्ध संसाधन (Resource) है।'},
+    {d:'medium',u:'Pedagogy',q:'"Remedial teaching" is meant for:',o:['Top rankers only','Diagnosing and helping learners with specific gaps','Cancelling exams','Replacing textbooks'],a:1,e:'उपचारात्मक शिक्षण बच्चों की विशिष्ट कमियों को पहचान कर उन्हें दूर करने के लिए होता है।'},
+    {d:'easy',u:'Pedagogy',q:'Which principle says children learn better from "known to unknown"?',o:['Random teaching','Principles of Language Teaching','Rote drilling','Silent imitation'],a:1,e:'ज्ञात से अज्ञात की ओर बढ़ना भाषा शिक्षण का प्रमुख सिद्धांत है।'},
+    {d:'medium',u:'Pedagogy',q:'Reading quickly to get the general idea (gist) is called:',o:['Scanning','Skimming','Copying','Proofreading'],a:1,e:'मुख्य भाव/सार जानने हेतु तेज़ पठन "Skimming" कहलाता है।'},
+    {d:'hard',u:'Pedagogy',q:'According to Chomsky, children are born with a:',o:['Grammar book','Language Acquisition Device (LAD)','Pen and paper','Voice box only'],a:1,e:'नोआम चॉम्स्की के अनुसार बच्चों में जन्मजात भाषा अर्जन क्षमता (LAD) होती है।'},
+    {d:'medium',u:'Pedagogy',q:'Teaching grammar through real-life sentences instead of isolated rules is:',o:['Grammar-Translation','Contextual / Inductive teaching','Rote drill','Dictation'],a:1,e:'संदर्भ में उदाहरणों से नियम समझाना (Inductive/Contextual) प्रभावी माना जाता है।'},
+    {d:'easy',u:'Pedagogy',q:'Which is a classic Teaching-Learning Material (TLM) for audio practice?',o:['Chalkboard','Audio clips / Radio','Blank sheet','Ruler'],a:1,e:'श्रवण कौशल के लिए ऑडियो रिकॉर्डिंग और रेडियो उत्तम TLM हैं।'},
+    {d:'medium',u:'Pedagogy',q:'Evaluating pronunciation and fluency mainly assesses:',o:['Writing skill','Speaking skill','Handwriting','Spelling only'],a:1,e:'उच्चारण और प्रवाह का मूल्यांकन मुख्यतः बोलने के कौशल (Speaking) से जुड़ता है।'}
+  ],
+  p1_math_ped: [
+    {d:'easy',u:'इकाई 1',q:'गणित की प्रकृति मुख्य रूप से कैसी होती है?',o:['अव्यवस्थित','तार्किक एवं अमूर्त','केवल कहानी आधारित','अनुमानित'],a:1,e:'गणित तार्किक, क्रमबद्ध और अमूर्त विचारों का विज्ञान है।'},
+    {d:'medium',u:'इकाई 1',q:'कई विशिष्ट उदाहरणों से एक सामान्य नियम निकालना क्या कहलाता है?',o:['विशिष्टीकरण','व्यापकीकरण (Generalisation)','रटना','अनुमान'],a:1,e:'विशेष से सामान्य की ओर बढ़ना व्यापकीकरण कहलाता है।'},
+    {d:'easy',u:'इकाई 2',q:'सीखने के "बैंकिंग मॉडल" का मुख्य दोष क्या है?',o:['बच्चों की सक्रियता','रटंत ज्ञान और निष्क्रियता को बढ़ावा','समूह चर्चा','खेल गतिविधि'],a:1,e:'बैंकिंग मॉडल में शिक्षक सूचना भरता है और बच्चा निष्क्रिय होकर केवल रटता है।'},
+    {d:'medium',u:'इकाई 2',q:'स्थानीय मान सिखाने के लिए सबसे उपयुक्त सामग्री (TLM) कौन-सी है?',o:['अंग्रेज़ी शब्दकोश','गिनतारा (Abacus) व डीन्स ब्लॉक','ग्लोब','मानचित्र'],a:1,e:'गिनतारा और डीन्स ब्लॉक इकाई-दहाई-सैकड़ा की ठोस समझ देते हैं।'},
+    {d:'medium',u:'इकाई 2',q:'वैन हिले के अनुसार ज्यामितीय सोच का पहला स्तर कौन-सा है?',o:['निगमन','दृष्टीकरण / पहचान (Visualization)','स्वयंसिद्धता','विश्लेषण'],a:1,e:'स्तर 0 पर बच्चा आकृतियों को उनकी समग्र दिखावट से पहचानता है।'},
+    {d:'easy',u:'इकाई 2',q:'गणित कक्षा में "अवधारणात्मक ज्ञान" का अर्थ है:',o:['केवल सूत्र रटना','सिद्धांत के "क्यों" और संबंध को समझना','जल्दी नकल करना','केवल पहाड़ा सुनाना'],a:1,e:'अवधारणात्मक समझ का अर्थ केवल तरीका ही नहीं बल्कि उसके पीछे का तर्क जानना है।'}
+  ],
+  p1_evs: [
+    {d:'easy',u:'इकाई 1',q:'निम्न में से कौन-सा पर्यावरण का सांस्कृतिक घटक है?',o:['नदी','पर्वत','त्योहार और परंपराएँ','वायु'],a:2,e:'नदी, पर्वत और वायु प्राकृतिक घटक हैं जबकि त्योहार व परंपराएँ सांस्कृतिक घटक हैं।'},
+    {d:'medium',u:'इकाई 2',q:'5 से 7 वर्ष के बच्चों की तुलना में 8 से 14 वर्ष के बच्चों की पर्यावरण समझ कैसी होती है?',o:['बिल्कुल समान','अधिक अमूर्त व कार्य-कारण आधारित','केवल कल्पनात्मक','कमज़ोर'],a:1,e:'बढ़ती उम्र के साथ बच्चे घटनाओं के पीछे कारण-परिणाम और संबंधों को समझ पाते हैं।'},
+    {d:'easy',u:'इकाई 2',q:'प्राथमिक कक्षा में बच्चे सबसे बेहतर कैसे सीखते हैं?',o:['लंबे भाषण सुनकर','प्रत्यक्ष अनुभव, खेल और खोज से','केवल नोट्स रटकर','चुपचाप बैठकर'],a:1,e:'सक्रिय अनुभव और आसपास की खोज बच्चों के लिए सबसे प्रभावी तरीका है।'},
+    {d:'easy',u:'इकाई 3',q:'प्राथमिक स्तर पर पर्यावरण अध्ययन को एकीकृत रूप में क्यों पढ़ाया जाता है?',o:['किताबें कम करने हेतु','क्योंकि बच्चा संसार को समग्र रूप में देखता है','समय बचाने हेतु','शिक्षक कम करने हेतु'],a:1,e:'छोटा बच्चा विज्ञान और सामाजिक अध्ययन को अलग-अलग न देखकर एक साथ समझता है।'},
+    {d:'medium',u:'इकाई 4',q:'मानचित्र पढ़ने के लिए कौन-सी तीन मूल बातें आवश्यक हैं?',o:['कविता, रंग, गाना','दिशा, प्रतीक/चिह्न और पैमाना','उम्र, वजन, नाम','समय, मौसम, ध्वनि'],a:1,e:'मानचित्र समझने के लिए दिशा, चिह्न (Symbol) और पैमाना (Scale) अनिवार्य हैं।'},
+    {d:'medium',u:'इकाई 4',q:'बच्चों द्वारा बनाए गए चित्र शिक्षक के लिए क्या उपयोगी जानकारी देते हैं?',o:['कोई उपयोग नहीं','बच्चे के अनुभव, दृष्टि और समझ का पता चलता है','केवल पेंसिल गुणवत्ता','अंक काटने का आधार'],a:1,e:'बच्चों के चित्र उनकी सोच और आसपास के अवलोकन का आईना होते हैं।'},
+    {d:'easy',u:'इकाई 5',q:'क्षेत्र भ्रमण (Field Trip) का मुख्य शैक्षिक लाभ क्या है?',o:['केवल पिकनिक','किताबी ज्ञान को वास्तविक जीवन से जोड़ना','पाठ्यक्रम छोड़ना','अधिक गृहकार्य'],a:1,e:'भ्रमण से बच्चे प्रत्यक्ष देखकर स्थायी ज्ञान प्राप्त करते हैं।'},
+    {d:'easy',u:'इकाई 5',q:'पर्यावरण अध्ययन में पुस्तकालय किस रूप में कार्य करता है?',o:['सजावट के लिए','सीखने के संसाधन केंद्र के रूप में','केवल परीक्षा हॉल','कार्यालय'],a:1,e:'पुस्तकालय बच्चों में स्व-अध्ययन और जिज्ञासा विकसित करने का संसाधन है।'},
+    {d:'easy',u:'इकाई 6',q:'भारत में बाल विवाह निषेध अधिनियम के अनुसार विवाह की न्यूनतम आयु क्या है?',o:['लड़की 16, लड़का 18','लड़की 18, लड़का 21','लड़की 21, लड़का 25','दोनों 18'],a:1,e:'कानून के अनुसार लड़की की न्यूनतम आयु 18 वर्ष और लड़के की 21 वर्ष निर्धारित है।'},
+    {d:'medium',u:'इकाई 6',q:'संविधान का अनुच्छेद 24 किस सामाजिक बुराई को रोकता है?',o:['दहेज प्रथा','बाल श्रम (14 वर्ष से कम)','धूम्रपान','यातायात'],a:1,e:'अनुच्छेद 24 कारखानों व जोखिम भरे कामों में 14 वर्ष से कम के बच्चों को लगाने पर रोक लगाता है।'},
+    {d:'easy',u:'इकाई 6',q:'दादा-दादी, माता-पिता, चाचा-चाची के साथ रहना किस परिवार का उदाहरण है?',o:['एकल परिवार','संयुक्त परिवार','अस्थायी परिवार','छोटा परिवार'],a:1,e:'तीन या अधिक पीढ़ियाँ एक साथ रहती हैं तो वह संयुक्त परिवार होता है।'},
+    {d:'medium',u:'इकाई 6',q:'नशाखोरी व धूम्रपान का दुष्परिणाम किन स्तरों पर पड़ता है?',o:['केवल व्यक्तिगत','केवल सामाजिक','व्यक्तिगत, सामाजिक और आर्थिक तीनों','कोई नहीं'],a:2,e:'दुर्व्यसन व्यक्ति का स्वास्थ्य, परिवार का माहौल और आर्थिक स्थिति तीनों खराब करते हैं।'},
+    {d:'easy',u:'इकाई 7',q:'आयरन (लौह तत्व) की कमी से होने वाला सामान्य रोग कौन-सा है?',o:['मलेरिया','एनीमिया (रक्ताल्पता)','डेंगू','फ्लुओरोसिस'],a:1,e:'एनीमिया में रक्त में हीमोग्लोबिन कम हो जाता है जिससे थकान व कमज़ोरी होती है।'},
+    {d:'hard',u:'इकाई 7',q:'पेयजल में "नाइट्रेट" की अधिकता से शिशुओं में कौन-सा रोग होता है?',o:['फ्लुओरोसिस','मेटाहीमोग्लोबिन (ब्लू बेबी सिंड्रोम)','आंत्रशोथ','मलेरिया'],a:1,e:'नाइट्रेट की अधिकता रक्त में ऑक्सीजन वहन क्षमता घटाती है, जिसे ब्लू बेबी सिंड्रोम कहते हैं।'},
+    {d:'medium',u:'इकाई 7',q:'पीने के पानी में फ्लोराइड की अधिकता से दाँतों व हड्डियों को कौन-सा रोग होता है?',o:['अमीबियोसिस','फ्लुओरोसिस','एनीमिया','डेंगू'],a:1,e:'फ्लोराइड की अधिकता से फ्लुओरोसिस होता है जिससे दाँत पीले/चितकबरे व हड्डियाँ कमजोर हो जाती हैं।'},
+    {d:'easy',u:'इकाई 7',q:'मलेरिया किस मच्छर के काटने से फैलता है?',o:['मादा एडीज इजिप्टी','मादा एनाफिलीज','नर क्यूलेक्स','घरेलू मक्खी'],a:1,e:'मलेरिया प्लाज्मोडियम परजीवी द्वारा मादा एनाफिलीज मच्छर से फैलता है।'},
+    {d:'medium',u:'इकाई 7',q:'डेंगू रोग किस मच्छर द्वारा फैलता है जो प्रायः साफ रुके पानी में पनपता है?',o:['मादा एनाफिलीज','एडीज इजिप्टी','खटमल','जूँ'],a:1,e:'डेंगू वायरस एडीज इजिप्टी मच्छर से फैलता है जो साफ जमा पानी में अंडे देता है।'},
+    {d:'medium',u:'इकाई 7',q:'अमीबियोसिस (Amoebiasis) और आंत्रशोथ मुख्यतः किस कारण से होते हैं?',o:['तेज़ ध्वनि','दूषित जल और भोजन','धूप','कसरत'],a:1,e:'ये पाचन तंत्र के रोग हैं जो गंदे पानी व दूषित भोजन के सेवन से फैलते हैं।'},
+    {d:'easy',u:'इकाई 8',q:'पारिस्थितिक तंत्र का अजैविक घटक कौन-सा है?',o:['पौधे','जंतु','सूर्य का प्रकाश व मिट्टी','जीवाणु'],a:2,e:'प्रकाश, जल, वायु और मिट्टी निर्जीव (अजैविक) घटक हैं।'},
+    {d:'medium',u:'इकाई 8',q:'लिंडमैन के 10% नियम के अनुसार एक पोषी स्तर से अगले स्तर में कितनी ऊर्जा पहुँचती है?',o:['50%','90%','10%','100%'],a:2,e:'प्रत्येक अगले पोषी स्तर पर केवल 10% ऊर्जा स्थानांतरित होती है, शेष ऊष्मा में नष्ट हो जाती है।'}
+  ],
+  p2_cdp: [
+    {d:'easy',u:'इकाई 1',q:'पेपर-2 के लिए मुख्य लक्षित आयु वर्ग कौन-सा है?',o:['0–5 वर्ष','6–11 वर्ष','11–14 वर्ष','18–25 वर्ष'],a:2,e:'उच्च प्राथमिक स्तर (कक्षा 6–8) के बच्चे 11 से 14 वर्ष की पूर्व-किशोरावस्था में होते हैं।'},
+    {d:'medium',u:'इकाई 1',q:'हॉवर्ड गार्डनर का बहु-बुद्धि सिद्धांत क्या मानता है?',o:['बुद्धि केवल एक ही प्रकार की होती है','बुद्धि अनेक स्वतंत्र प्रकारों की होती है','बुद्धि केवल गणित से मापी जाती है','बुद्धि बदलती नहीं'],a:1,e:'गार्डनर के अनुसार भाषायी, तार्किक, संगीतात्मक, स्थानिक आदि अनेक प्रकार की बुद्धियाँ होती हैं।'},
+    {d:'easy',u:'इकाई 1',q:'"सीखने के लिए आकलन" (Assessment FOR Learning) कब किया जाता है?',o:['केवल वर्ष के अंत में','शिक्षण प्रक्रिया के दौरान निरंतर','परिणाम के बाद','प्रवेश से पहले'],a:1,e:'सीखने के लिए आकलन रचनात्मक होता है जो शिक्षण में सुधार हेतु बीच-बीच में किया जाता है।'},
+    {d:'medium',u:'इकाई 1',q:'सतत् एवं समग्र मूल्यांकन (CCE) में "समग्र" शब्द का अर्थ है:',o:['केवल लिखित परीक्षा','शैक्षिक और सह-शैक्षिक दोनों पक्षों का मूल्यांकन','केवल खेल','केवल उपस्थिति'],a:1,e:'समग्र मूल्यांकन बच्चे के संज्ञानात्मक, भावात्मक और क्रियात्मक सभी पक्षों को कवर करता है।'},
+    {d:'medium',u:'इकाई 1',q:'लिंग (Gender) को किस प्रकार की अवधारणा माना जाता है?',o:['जन्मजात जैविक संरचना','सामाजिक रूप से निर्मित संरचना','भौगोलिक अंतर','गणितीय नियम'],a:1,e:'सेक्स जैविक है जबकि जेंडर (Gender) समाज द्वारा तय भूमिकाओं की रचना है।'},
+    {d:'easy',u:'इकाई 2',q:'समावेशी शिक्षा का मूल उद्देश्य क्या है?',o:['दिव्यांग बच्चों को अलग स्कूल भेजना','सभी बच्चों को एक ही कक्षा में उनकी जरूरत अनुसार पढ़ाना','केवल तेज़ बच्चों को पढ़ाना','परीक्षा बंद करना'],a:1,e:'समावेशी शिक्षा विविध पृष्ठभूमि व क्षमता वाले सभी बच्चों को समान अवसर देती है।'},
+    {d:'medium',u:'इकाई 2',q:'डिस्कैल्कुलिया (Dyscalculia) किस क्षेत्र की कठिनाई है?',o:['पढ़ना','लिखना','गणितीय गणना और संख्या समझ','सुनना'],a:2,e:'डिस्कैल्कुलिया गणितीय संक्रियाओं और संख्याओं को समझने से जुड़ी अक्षमता है।'},
+    {d:'easy',u:'इकाई 2',q:'सृजनात्मक बालक की मुख्य पहचान क्या होती है?',o:['केवल रटकर लिखना','अपसारी चिंतन और मौलिक विचार','चुप रहना','नकल करना'],a:1,e:'सृजनात्मक बच्चे एक समस्या के अनेक नए व मौलिक हल (अपसारी चिंतन) सोचते हैं।'},
+    {d:'medium',u:'इकाई 3',q:'संज्ञान (Cognition) और संवेग (Emotion) के बीच क्या संबंध है?',o:['कोई संबंध नहीं','दोनों परस्पर जुड़े और एक-दूसरे को प्रभावित करते हैं','संवेग हमेशा बाधा होते हैं','केवल संज्ञान जरूरी है'],a:1,e:'सकारात्मक संवेग व सुरक्षित वातावरण सीखने व स्मृति को बेहतर बनाते हैं।'},
+    {d:'easy',u:'इकाई 3',q:'किशोरों की समस्या-समाधान क्षमता बढ़ाने हेतु सर्वोत्तम विधि है:',o:['परिभाषा रटवाना','खोज, परियोजना और समूह चर्चा','दंड देना','केवल नोट्स लिखवाना'],a:1,e:'परियोजना व चर्चा से बच्चे वैज्ञानिक अनुसंधानकर्ता की तरह सोचते हैं।'},
+    {d:'medium',u:'इकाई 3',q:'बच्चों की वैकल्पिक अवधारणाओं (Alternative Conceptions) के प्रति शिक्षक का दृष्टिकोण होना चाहिए:',o:['डांटकर खारिज कर देना','उन्हें समझकर तर्क व प्रयोग द्वारा सुधारना','हँसी उड़ाना','अनदेखा करना'],a:1,e:'वैकल्पिक अवधारणाएँ बच्चों के पूर्व अनुभवों से आती हैं जिन्हें प्रयोग से सही दिशा दी जाती है।'},
+    {d:'easy',u:'इकाई 3',q:'प्रभावी अधिगम को कौन-से कारक सहयोग देते हैं?',o:['केवल स्कूल भवन','व्यक्तिगत एवं पर्यावरणीय दोनों कारक','केवल रटना','अधिक डर'],a:1,e:'रुचि/अभिप्रेरणा जैसे व्यक्तिगत और सुरक्षित कक्षा जैसे पर्यावरणीय दोनों कारक महत्वपूर्ण हैं।'},
+    {d:'medium',u:'इकाई 1',q:'आनुवंशिकता और वातावरण की अंतःक्रिया का सही कथन है:',o:['विकास केवल आनुवंशिकता से होता है','विकास दोनों के गुणनफल का परिणाम है','वातावरण का कोई असर नहीं','दोनों अलग रहते हैं'],a:1,e:'वुडवर्थ के अनुसार विकास = आनुवंशिकता × वातावरण।'},
+    {d:'hard',u:'इकाई 1',q:'वायगोत्स्की के अनुसार "भाषा और विचार" के संबंध में क्या सही है?',o:['विचार भाषा से हमेशा पहले आता है','दोनों आरंभ में स्वतंत्र, बाद में जुड़ जाते हैं','भाषा केवल सजावट है','दोनों कभी नहीं मिलते'],a:1,e:'वायगोत्स्की के अनुसार लगभग 2–3 वर्ष के आसपास भाषा और विचार एक-दूसरे से मिल जाते हैं।'},
+    {d:'easy',u:'इकाई 2',q:'वंचित पृष्ठभूमि से आए शिक्षार्थी के लिए शिक्षक को क्या करना चाहिए?',o:['अलग बिठाना','उच्च अपेक्षा रखते हुए संवेदनशील सहयोग देना','अंक कम देना','अनदेखा करना'],a:1,e:'समानुभूति, अतिरिक्त सहयोग और सकारात्मक अपेक्षाएँ आत्मविश्वास बढ़ाती हैं।'}
+  ],
+  p2_hi: [
+    {d:'easy',u:'इकाई 1',q:'"बच्चा खेल रहा है।" वाक्य में कौन-सा काल है?',o:['भूतकाल','वर्तमान काल','भविष्यत् काल','संदिग्ध भूत'],a:1,e:'"रहा है" क्रिया के अभी चल रहे होने (अपूर्ण वर्तमान काल) को दर्शाता है।'},
+    {d:'medium',u:'इकाई 1',q:'"मनोरथ" का सही संधि-विच्छेद है:',o:['मनो + रथ','मनः + रथ','मन + रथ','मनोर + थ'],a:1,e:'विसर्ग (ः) के बाद र आने पर मनः + रथ = मनोरथ (विसर्ग संधि) बनता है।'},
+    {d:'easy',u:'इकाई 1',q:'अनुस्वार और अनुनासिक का सही उदाहरण क्रमशः है:',o:['चाँद, गंगा','गंगा, चाँद','आँख, पंक','दाँत, संघ'],a:1,e:'"गंगा" में अनुस्वार (ं) तथा "चाँद" में अनुनासिक (ँ) का प्रयोग है।'},
+    {d:'medium',u:'इकाई 2',q:'शब्द-युग्म "अनिल – अनल" का सही अर्थ क्या है?',o:['आग – हवा','हवा – आग','जल – पृथ्वी','आकाश – वायु'],a:1,e:'"अनिल" का अर्थ वायु (हवा) और "अनल" का अर्थ अग्नि (आग) है।'},
+    {d:'hard',u:'इकाई 2',q:'"वह तो निरा गधा है।" वाक्य में कौन-सी शब्द-शक्ति है?',o:['अभिधा','लक्षणा','व्यंजना','तात्पर्य'],a:1,e:'जब मुख्य अर्थ बाधित होकर रूढ़ि या प्रयोजन से दूसरा अर्थ ("मूर्ख") निकले तो लक्षणा शब्द-शक्ति होती है।'},
+    {d:'medium',u:'इकाई 2',q:'"यथाशक्ति" शब्द में कौन-सा समास है?',o:['तत्पुरुष','कर्मधारय','अव्ययीभाव','द्विगु'],a:2,e:'पहला पद "यथा" अव्यय है, अतः यह अव्ययीभाव समास है।'},
+    {d:'easy',u:'इकाई 2',q:'"तद्भव" शब्द कौन-सा है?',o:['अक्षि','दुग्ध','दूध','हस्त'],a:2,e:'"दुग्ध" तत्सम है और उसका तद्भव रूप "दूध" है।'},
+    {d:'medium',u:'इकाई 3',q:'"जो परिश्रम करेगा, वह सफल होगा।" में सर्वनाम प्रकार है:',o:['निश्चयवाचक','संबंधवाचक','प्रश्नवाचक','निजवाचक'],a:1,e:'"जो... वह" उपवाक्यों का संबंध जोड़ने वाले संबंधवाचक सर्वनाम हैं।'},
+    {d:'easy',u:'इकाई 3',q:'"पेड़ से पत्ता गिरा।" वाक्य में कौन-सा कारक है?',o:['करण','अपादान','अधिकरण','कर्म'],a:1,e:'अलग होने के भाव में "से" विभक्ति अपादान कारक कहलाती है।'},
+    {d:'medium',u:'इकाई 4',q:'"सूर्योदय हुआ और पक्षी चहचहाने लगे।" रचना के आधार पर वाक्य है:',o:['सरल वाक्य','संयुक्त वाक्य','मिश्र वाक्य','आज्ञावाचक'],a:1,e:'दो स्वतंत्र उपवाक्य "और" समुच्चयबोधक से जुड़ने पर संयुक्त वाक्य बनता है।'},
+    {d:'easy',u:'इकाई 5',q:'निम्न में से "अर्द्धविराम" (Semi-colon) का सही चिह्न कौन-सा है?',o:[',',';','?','!'],a:1,e:'(;) को अर्द्धविराम, (,) को अल्पविराम, (?) को प्रश्नवाचक और (!) को विस्मयादिबोधक कहते हैं।'},
+    {d:'easy',u:'इकाई 5',q:'किसी के कहे कथन को ज्यों का त्यों लिखने हेतु किस चिह्न का प्रयोग होता है?',o:['योजक चिह्न','उद्धरण चिह्न (" ")','कोष्ठक','लाघव चिह्न'],a:1,e:'अवतरण या उद्धरण चिह्न (" ") से मूल कथन ज्यों का त्यों उद्धृत किया जाता है।'},
+    {d:'easy',u:'इकाई 6',q:'"अक्ल बड़ी या भैंस" का भाव है:',o:['बल बुद्धि से बड़ा है','बुद्धि शारीरिक बल से श्रेष्ठ होती है','सभी बराबर हैं','मेहनत व्यर्थ है'],a:1,e:'इसका अर्थ है कि बुद्धि की शक्ति शरीर के बल से कहीं बड़ी होती है।'},
+    {d:'easy',u:'इकाई 7',q:'अपठित गद्यांश हल करते समय सबसे पहला कदम क्या है?',o:['सीधे अनुमान लगाना','गद्यांश को ध्यान से पढ़कर मूल भाव समझना','शीर्षक छोड़ देना','व्याकरण रटना'],a:1,e:'मूल भाव समझने के बाद ही सभी उत्तर सटीक मिलते हैं।'},
+    {d:'medium',u:'इकाई 8',q:'शुद्ध वर्तनी और विराम चिह्न का सही अभ्यास मुख्यतः किस कौशल का विकास करता है?',o:['श्रवण','वाचन','लेखन कौशल','अभिनय'],a:2,e:'वर्तनी, विराम चिह्न और सुलेख लेखन कौशल को सशक्त बनाते हैं।'}
+  ],
+  p2_en: [
+    {d:'easy',u:'Prose',p:P2_PROSE,q:'Adolescence is described in the passage as a bridge between:',o:['Infancy and old age','Childhood and adulthood','School and office','Home and village'],a:1,e:'गद्यांश की पहली पंक्ति के अनुसार किशोरावस्था बचपन और वयस्कता के बीच का सेतु है।'},
+    {d:'medium',u:'Prose',p:P2_PROSE,q:'How do effective middle-school teachers respond to student curiosity?',o:['By punishing them','By guiding discussions and projects','By ignoring questions','By giving dictation only'],a:1,e:'प्रभावी शिक्षक जिज्ञासा को अनुशासनहीनता न मानकर चर्चा व परियोजनाओं से दिशा देते हैं।'},
+    {d:'medium',u:'Prose',p:P2_PROSE,q:'"Intrinsic motivation" refers to motivation that comes from:',o:['Fear of exams','Cash prizes','Inside the learner','Outside pressure'],a:2,e:'"Intrinsic" का अर्थ आंतरिक होता है।'},
+    {d:'medium',u:'Prose',p:P2_PROSE,q:'Which word is closest in meaning to "foster"?',o:['Prevent','Encourage / develop','Destroy','Hide'],a:1,e:'"Foster" का अर्थ बढ़ावा देना या विकसित करना होता है।'},
+    {d:'medium',u:'Prose',p:P2_PROSE,q:'Identify the tense: "learners begin to question rules."',o:['Simple Present','Past Continuous','Future Perfect','Simple Past'],a:0,e:'"Begin" क्रिया का मूल रूप है, जो Simple Present Tense है।'},
+    {d:'easy',u:'Poem',p:P2_POEM,q:'What does the poem call "each mistake"?',o:['A failure','A stepping stone','A crime','A burden'],a:1,e:'कविता में हर गलती को आगे बढ़ने की सीढ़ी (stepping stone) कहा गया है।'},
+    {d:'easy',u:'Poem',p:P2_POEM,q:'Which pair of words rhymes in the poem?',o:['Clear – Near','Bell – Books','Eyes – Alone','Ring – Stone'],a:0,e:'"Clear" और "Near" की अंतिम ध्वनि समान (rhyming) है।'},
+    {d:'medium',u:'Poem',p:P2_POEM,q:'"Each mistake is a stepping stone" is an example of:',o:['Simile','Metaphor','Hyperbole','Alliteration'],a:1,e:'बिना "like/as" के सीधे रूपक तुलना को Metaphor कहते हैं।'},
+    {d:'easy',u:'Poem',p:P2_POEM,q:'The mood of the poem is:',o:['Sad and hopeless','Encouraging and joyful','Angry','Fearful'],a:1,e:'कविता उत्साहवर्धक और सकारात्मक सीखने की भावना देती है।'},
+    {d:'medium',u:'Pedagogy',q:'Intensive reading focuses mainly on:',o:['Casual enjoyment','Detailed understanding of text and language','Skipping hard words','Speed only'],a:1,e:'गहन पठन (Intensive reading) में पाठ की बारीकी व व्याकरण दोनों समझे जाते हैं।'},
+    {d:'easy',u:'Pedagogy',q:'A phoneme is the smallest unit of:',o:['Sentence','Sound','Paragraph','Word meaning'],a:1,e:'स्वनिम (Phoneme) भाषा की सबसे छोटी ध्वनि इकाई है।'},
+    {d:'medium',u:'Pedagogy',q:'Which activity best evaluates speaking proficiency?',o:['MCQ fill-in-the-blank','Role-play and oral presentation','Silent copying','Dictation'],a:1,e:'बोलने के कौशल की जाँच भूमिका निर्वाह (Role-play) व मौखिक प्रस्तुति से बेहतर होती है।'},
+    {d:'medium',u:'Pedagogy',q:'Using learners’ home language as support in an English class illustrates:',o:['Punishment','Multilingual resource approach','Translation ban','Rote learning'],a:1,e:'बच्चों की मातृभाषा को संसाधन के रूप में उपयोग करना बहुभाषिक शिक्षण है।'},
+    {d:'easy',u:'Pedagogy',q:'Diagnostic testing helps the teacher to:',o:['Rank the class','Identify specific learning gaps','Print certificates','Cancel lessons'],a:1,e:'निदानात्मक परीक्षण छात्रों की कठिनाइयों की पहचान करता है, फिर उपचारात्मक शिक्षण होता है।'},
+    {d:'hard',u:'Pedagogy',q:'Difficulty in expressing thoughts through writing is termed:',o:['Dyslexia','Dysgraphia','Dyscalculia','Aphasia'],a:1,e:'डिस्ग्राफिया लेखन संबंधी अधिगम कठिनाई है।'}
+  ],
+  p2_math_ped: [
+    {d:'easy',u:'इकाई 1',q:'बीजगणित पढ़ाने से पहले किस प्रकार की सोच का विकास आवश्यक है?',o:['केवल चित्र बनाना','मूर्त से अमूर्त और व्यापकीकरण की सोच','केवल पहाड़ा रटना','मानचित्र पढ़ना'],a:1,e:'चर (Variables) समझने के लिए अमूर्तीकरण आवश्यक होता है।'},
+    {d:'medium',u:'इकाई 1',q:'निगमन विधि (Deductive Method) में हम कैसे चलते हैं?',o:['उदाहरण से नियम','सामान्य नियम से विशिष्ट उदाहरण','खेल से परीक्षा','मूर्त से अमूर्त'],a:1,e:'निगमन विधि पहले सूत्र/नियम बताती है, फिर उदाहरण हल करवाती है।'},
+    {d:'easy',u:'इकाई 1',q:'समस्या समाधान के जॉर्ज पोल्या के 4 चरणों में प्रथम चरण है:',o:['हल की जांच','समस्या को समझना','योजना लागू करना','अनुमान'],a:1,e:'पोल्या का पहला चरण समस्या को स्पष्ट समझना (Understand the problem) है।'},
+    {d:'medium',u:'इकाई 1',q:'कक्षा 6–8 में "सांख्यिकी" सिखाने हेतु सबसे प्रभावी गतिविधि है:',o:['केवल सूत्र लिखना','कक्षा के छात्रों की ऊँचाई/पसंद के वास्तविक आँकड़े एकत्र कर ग्राफ बनाना','परिभाषा रटवाना','मौन अध्ययन'],a:1,e:'वास्तविक आँकड़ों का संग्रह और बार ग्राफ बनाना अवधारणा को स्पष्ट करता है।'}
+  ],
+  p2_sci: [
+    {d:'easy',u:'इकाई 7',q:'व्हिटेकर के पाँच-जगत वर्गीकरण में कौन-सा शामिल नहीं है?',o:['मोनेरा','प्रोटिस्टा','वायरस (विषाणु)','कवक'],a:2,e:'वायरस अकोशिकीय होते हैं, इसलिए व्हिटेकर के 5-जगत वर्गीकरण में शामिल नहीं हैं।'},
+    {d:'easy',u:'इकाई 7',q:'कोशिका का "ऊर्जा गृह" (Powerhouse) किसे कहते हैं?',o:['केंद्रक','माइटोकॉन्ड्रिया','राइबोसोम','रिक्तिका'],a:1,e:'माइटोकॉन्ड्रिया ATP के रूप में कोशिका को ऊर्जा प्रदान करता है।'},
+    {d:'medium',u:'इकाई 7',q:'क्षय रोग (TB) और हैजा किस सूक्ष्मजीव द्वारा होते हैं?',o:['विषाणु','जीवाणु (Bacteria)','कवक','शैवाल'],a:1,e:'TB (*Mycobacterium*) और हैजा (*Vibrio cholerae*) दोनों जीवाणुजनित रोग हैं।'},
+    {d:'easy',u:'इकाई 8',q:'निर्वात (Vacuum) में ऊष्मा का संचरण किस विधि से होता है?',o:['चालन','संवहन','विकिरण (Radiation)','वाष्पन'],a:2,e:'विकिरण को किसी माध्यम की आवश्यकता नहीं होती (जैसे सूर्य की किरणें)।'},
+    {d:'medium',u:'इकाई 8',q:'कपूर का ठोस से सीधे गैस में बदलना क्या कहलाता है?',o:['संघनन','ऊर्ध्वपातन (Sublimation)','गलन','जमना'],a:1,e:'बिना द्रव बने ठोस से सीधे वाष्प बनना ऊर्ध्वपातन है।'},
+    {d:'easy',u:'इकाई 9',q:'वाहनों के पश्च-दृश्य (Rear-view) दर्पण में किस दर्पण का प्रयोग होता है?',o:['अवतल दर्पण','उत्तल दर्पण','समतल दर्पण','प्रिज्म'],a:1,e:'उत्तल दर्पण सीधा, छोटा प्रतिबिंब और व्यापक दृष्टि क्षेत्र देता है।'},
+    {d:'easy',u:'इकाई 10',q:'विद्युत फ्यूज मुख्यतः विद्युत धारा के किस प्रभाव पर कार्य करता है?',o:['रासायनिक प्रभाव','ऊष्मीय प्रभाव','ध्वनि प्रभाव','प्रकाश प्रभाव'],a:1,e:'अधिक धारा आने पर ऊष्मीय प्रभाव से फ्यूज तार पिघलकर परिपथ सुरक्षित रखता है।'},
+    {d:'medium',u:'इकाई 10',q:'चिकित्सा में हड्डियों के फ्रैक्चर की जांच हेतु प्रयुक्त किरणें हैं:',o:['अल्ट्रावॉयलेट','एक्स-किरणें (X-rays)','ध्वनि तरंगें','रेडियो तरंगें'],a:1,e:'एक्स-किरणें कोमल ऊतकों से गुजर जाती हैं पर हड्डियों से रुककर स्पष्ट चित्र देती हैं।'},
+    {d:'easy',u:'इकाई 11',q:'नीले लिटमस पत्र को लाल कौन कर देता है?',o:['क्षार','अम्ल (Acid)','शुद्ध जल','लवण'],a:1,e:'अम्ल नीले लिटमस को लाल करता है और क्षार लाल को नीला।'},
+    {d:'medium',u:'इकाई 11',q:'वैश्विक तापन (Global Warming) के लिए सर्वाधिक जिम्मेदार प्रमुख गैस है:',o:['ऑक्सीजन','नाइट्रोजन','कार्बन डाइऑक्साइड (CO₂)','आर्गन'],a:2,e:'CO₂ प्रमुख ग्रीनहाउस गैस है जो पृथ्वी के तापमान को बढ़ाती है।'}
+  ],
+  p2_ss: [
+    {d:'easy',u:'इकाई 1',q:'भारतीय समाज की प्रमुख विशेषता क्या है?',o:['एकरूपता','विविधता में एकता','केवल नगरीय जीवन','अलगाव'],a:1,e:'भारत विभिन्न भाषाओं, धर्मों और संस्कृतियों के बावजूद एकता का उदाहरण है।'},
+    {d:'medium',u:'इकाई 1',q:'किसी विशेष क्षेत्र के प्रति अत्यधिक लगाव एवं अन्य क्षेत्रों की उपेक्षा कहलाती है:',o:['धर्मनिरपेक्षता','क्षेत्रीयता (Provincialism)','लोकतंत्र','समाजवाद'],a:1,e:'क्षेत्रीयता राष्ट्रीय एकता के लिए एक चुनौती है।'},
+    {d:'easy',u:'इकाई 2',q:'सिंधु घाटी सभ्यता की सबसे विशिष्ट विशेषता क्या थी?',o:['लोहे के हथियार','सुव्यवस्थित नगर नियोजन एवं जल निकासी','पहाड़ी किले','कागज उद्योग'],a:1,e:'हड़प्पा और मोहनजोदड़ो ग्रिड नगर योजना और पक्की नालियों के लिए प्रसिद्ध हैं।'},
+    {d:'easy',u:'इकाई 2',q:'सबसे प्राचीन वेद कौन-सा है?',o:['यजुर्वेद','सामवेद','ऋग्वेद','अथर्ववेद'],a:2,e:'ऋग्वेद भारतीय साहित्य का सबसे प्राचीन ग्रंथ है।'},
+    {d:'medium',u:'इकाई 3',q:'मौर्य वंश की स्थापना किसने की थी?',o:['अशोक','बिंदुसार','चंद्रगुप्त मौर्य','पुष्यमित्र'],a:2,e:'कौटिल्य की सहायता से चंद्रगुप्त मौर्य ने नंद वंश को हराकर मौर्य वंश की स्थापना की।'},
+    {d:'medium',u:'इकाई 3',q:'भारतीय इतिहास का "स्वर्ण युग" किस काल को कहा जाता है?',o:['सल्तनत काल','गुप्त काल','मौर्य काल','उत्तर वैदिक काल'],a:1,e:'कला, साहित्य, विज्ञान (आर्यभट्ट) और संस्कृति के उत्कर्ष से गुप्त काल स्वर्ण युग कहलाता है।'},
+    {d:'easy',u:'इकाई 4',q:'भक्ति आंदोलन में निर्गुण धारा के प्रमुख संत कौन थे?',o:['सूरदास','तुलसीदास','कबीरदास','मीराबाई'],a:2,e:'कबीर और नानक निर्गुण भक्ति व सामाजिक एकता के प्रमुख संत थे।'},
+    {d:'medium',u:'इकाई 4',q:'सूफी संतों के निवास स्थान को क्या कहा जाता था?',o:['मस्जिद','खानकाह','मदरसा','दीवान'],a:1,e:'सूफी संतों के आश्रम/निवास स्थान को खानकाह कहते थे।'},
+    {d:'easy',u:'इकाई 5',q:'अकबर के शासन में भू-राजस्व व्यवस्था (दहसाला प्रणाली) किसने बनाई?',o:['बीरबल','तानसेन','टोडरमल','अबुल फ़ज़ल'],a:2,e:'राजा टोडरमल ने लगान और भूमि मापन की प्रसिद्ध व्यवस्था तैयार की।'},
+    {d:'medium',u:'इकाई 5',q:'मुगल शासक जिसने "सुलह-ए-कुल" (सार्वभौमिक शांति) की नीति अपनाई:',o:['औरंगजेब','अकबर','बाबर','हुमायूँ'],a:1,e:'अकबर ने सभी धर्मों में सद्भाव हेतु सुलह-ए-कुल की नीति लागू की।'},
+    {d:'easy',u:'इकाई 6',q:'1857 की क्रांति का प्रारंभ किस स्थान से हुआ था?',o:['झाँसी','मेरठ','बक्सर','पुणे'],a:1,e:'10 मई 1857 को मेरठ छावनी से विद्रोह की शुरुआत हुई थी।'},
+    {d:'medium',u:'इकाई 6',q:'डलहौजी द्वारा लागू की गई "हड़प नीति" (Doctrine of Lapse) का मुख्य उद्देश्य था:',o:['शिक्षा सुधार','दत्तक पुत्र निषेध कर भारतीय रियासतों का विलय','रेलवे बंद करना','व्यापार रोकना'],a:1,e:'इसके तहत बिना स्वाभाविक उत्तराधिकारी वाले राज्यों को ब्रिटिश शासन में मिलाया जाता था।'},
+    {d:'easy',u:'इकाई 7',q:'भारतीय संविधान में मौलिक कर्तव्य किस अनुच्छेद में हैं?',o:['अनुच्छेद 14','अनुच्छेद 21','अनुच्छेद 51A','अनुच्छेद 32'],a:2,e:'42वें संविधान संशोधन (1976) द्वारा भाग 4A में अनुच्छेद 51A जोड़ा गया।'},
+    {d:'medium',u:'इकाई 7',q:'डॉ. भीमराव अंबेडकर ने "संविधान की आत्मा" किसे कहा है?',o:['समानता का अधिकार','संवैधानिक उपचारों का अधिकार (अनुच्छेद 32)','धार्मिक स्वतंत्रता','मौलिक कर्तव्य'],a:1,e:'अनुच्छेद 32 नागरिकों को मौलिक अधिकारों के उल्लंघन पर सर्वोच्च न्यायालय जाने का अधिकार देता है।'},
+    {d:'easy',u:'इकाई 8',q:'भारतीय संसद किन तीन अंगों से मिलकर बनती है?',o:['लोकसभा, विधानसभा, राज्यपाल','राष्ट्रपति, लोकसभा और राज्यसभा','सुप्रीम कोर्ट, संसद, प्रधानमंत्री','केवल दो सदन'],a:1,e:'संविधान के अनुसार संसद = राष्ट्रपति + राज्यसभा + लोकसभा।'},
+    {d:'easy',u:'इकाई 8',q:'73वाँ संविधान संशोधन किससे संबंधित है?',o:['नगरीय निकाय','पंचायती राज व्यवस्था','भाषाएँ','मौलिक अधिकार'],a:1,e:'73वाँ संशोधन (1992) ग्राम पंचायतों व त्रिस्तरीय पंचायती राज से संबंधित है।'},
+    {d:'easy',u:'इकाई 9',q:'वायुमंडल की किस परत में ओजोन गैस पाई जाती है?',o:['क्षोभमंडल','समतापमंडल (Stratosphere)','मध्यमंडल','बाह्यमंडल'],a:1,e:'समतापमंडल में स्थित ओजोन परत पराबैंगनी (UV) किरणों को रोकती है।'},
+    {d:'medium',u:'इकाई 9',q:'लावा या मैग्मा के ठंडे होकर जमने से कौन-सी चट्टान बनती है?',o:['अवसादी','आग्नेय चट्टान (Igneous)','कायांतरित','बालुकाश्म'],a:1,e:'आग्नेय चट्टानों को प्राथमिक चट्टान भी कहते हैं (जैसे बेसाल्ट, ग्रेनाइट)।'},
+    {d:'easy',u:'इकाई 10',q:'भारत में हरित क्रांति का सर्वाधिक प्रभाव किन फसलों पर पड़ा?',o:['चाय और कॉफी','गेहूँ और चावल','कपास और जूट','दालें'],a:1,e:'उन्नत बीज व सिंचाई से गेहूँ और चावल के उत्पादन में तीव्र वृद्धि हुई।'},
+    {d:'medium',u:'इकाई 10',q:'भाखड़ा-नांगल बहुउद्देशीय परियोजना किस नदी पर स्थित है?',o:['नर्मदा','सतलुज','महानदी','कावेरी'],a:1,e:'यह पंजाब-हिमाचल क्षेत्र में सतलुज नदी पर बनी प्रमुख परियोजना है।'},
+    {d:'easy',u:'इकाई 11 (छ.ग.)',q:'छत्तीसगढ़ की "जीवनरेखा" किस नदी को कहा जाता है?',o:['इंद्रावती','महानदी','शिवनाथ','हसदेव'],a:1,e:'महानदी धमतरी के सिहावा पर्वत से निकलकर राज्य की कृषि व सिंचाई का प्रमुख आधार है।'},
+    {d:'easy',u:'इकाई 11 (छ.ग.)',q:'प्रसिद्ध चित्रकूट जलप्रपात (बस्तर) किस नदी पर स्थित है?',o:['सबरी','इंद्रावती','महानदी','खांहर'],a:1,e:'चित्रकूट जलप्रपात इंद्रावती नदी पर स्थित है और इसे भारत का नियाग्रा कहा जाता है।'},
+    {d:'medium',u:'इकाई 11 (छ.ग.)',q:'छत्तीसगढ़ की "ऊर्जा राजधानी" किस जिले को कहा जाता है?',o:['रायपुर','कोरबा','बिलासपुर','दुर्ग'],a:1,e:'कोरबा विशाल कोयला खदानों और ताप विद्युत संयंत्रों के लिए प्रसिद्ध है।'},
+    {d:'medium',u:'इकाई 12 (छ.ग.)',q:'छत्तीसगढ़ राज्य का गठन कब हुआ था?',o:['1 नवंबर 1999','1 नवंबर 2000','15 अगस्त 2000','26 जनवरी 2001'],a:1,e:'मध्य प्रदेश से अलग होकर 1 नवंबर 2000 को छत्तीसगढ़ 26वाँ राज्य बना।'},
+    {d:'easy',u:'इकाई 12 (छ.ग.)',q:'छत्तीसगढ़ के प्रथम शहीद कौन माने जाते हैं?',o:['वीर नारायण सिंह','पंडित सुंदरलाल शर्मा','ठाकुर प्यारेलाल सिंह','हनुमान सिंह'],a:0,e:'सोनाखान के वीर नारायण सिंह को 10 दिसंबर 1857 को रायपुर में फांसी दी गई थी।'},
+    {d:'easy',u:'इकाई 12 (छ.ग.)',q:'पंडवानी लोक गायन शैली की विश्वप्रसिद्ध कलाकार हैं:',o:['तीजन बाई','लता मंगेशकर','अमृता शेरगिल','कमला बाई'],a:0,e:'पद्मविभूषण तीजन बाई पंडवानी (महाभारत कथा) की अंतरराष्ट्रीय कलाकार हैं।'},
+    {d:'medium',u:'इकाई 13 (शिक्षाशास्त्र)',q:'सामाजिक विज्ञान शिक्षण का मुख्य उद्देश्य है:',o:['केवल तारीखें रटवाना','समीक्षात्मक सोच और जागरूक नागरिक बनाना','अंक प्रतियोगिता','केवल भाषण सुनना'],a:1,e:'सामाजिक अध्ययन छात्रों को समाज की समझ व जिम्मेदार नागरिक गुण सिखाता है।'},
+    {d:'easy',u:'इकाई 13 (शिक्षाशास्त्र)',q:'प्रायोजना कार्य (Project Method) किस सिद्धांत पर आधारित है?',o:['रटना','करके सीखना (Learning by Doing)','दंड','केवल नकल'],a:1,e:'किल्पैट्रिक द्वारा लोकप्रिय प्रायोजना विधि बच्चों की सक्रिय भागीदारी पर आधारित है।'}
+  ]
+};
+
+// ========== DETERMINISTIC PARAMETRIC GENERATORS ==========
+function genP1Math(topicIdx, rng){
+  const t = topicIdx % 16;
+  if(t===0){
+    const km = rInt(2,9,rng), m = pick([150,250,400,500,750,800],rng), ans = km*1000+m;
+    return {d:'easy',u:'3.1 मीट्रिक प्रणाली',q:`${km} किमी ${m} मीटर को मीटर में बदलने पर मान होगा:`,...makeOpts(`${ans} मी.`,[`${km*100+m} मी.`,`${ans+100} मी.`,`${ans-100} मी.`],rng),e:`1 किमी = 1000 मी. अतः ${km}×1000 + ${m} = ${ans} मी.`};
+  }
+  if(t===1){
+    const digs = shuffle([1,2,3,4,5,6,7,8,9],rng).slice(0,4);
+    const n = Number(digs.join('')), pos = rInt(0,2,rng), mult = [1000,100,10][pos], ans = digs[pos]*mult;
+    return {d:'easy',u:'3.2 स्थानीय मान',q:`संख्या ${n} में अंक ${digs[pos]} का स्थानीय मान क्या है?`,...makeOpts(ans,[digs[pos],digs[pos]*10,digs[pos]*100,digs[pos]*1000],rng),e:`${n} में अंक ${digs[pos]} का स्थान ${mult} का है, अतः मान = ${ans}।`};
+  }
+  if(t===2){
+    const pairs = [['0.25','1/4'],['0.75','3/4'],['0.2','1/5'],['0.4','2/5'],['0.6','3/5'],['0.8','4/5'],['0.125','1/8'],['0.625','5/8']];
+    const [dec,frac] = pick(pairs,rng);
+    return {d:'easy',u:'3.3 दशमलव भिन्न',q:`दशमलव भिन्न ${dec} का सरलतम साधारण भिन्न रूप है:`,...makeOpts(frac,['1/2','3/5','2/3','1/4','3/8','4/5'].filter(x=>x!==frac),rng),e:`${dec} को 100 या 1000 से भाग देकर सरल करने पर ${frac} प्राप्त होता है।`};
+  }
+  if(t===3){
+    const a=rInt(8,25,rng), b=rInt(3,9,rng), c=rInt(2,7,rng), d=rInt(2,10,rng), ans=a+b*c-d;
+    return {d:'medium',u:'3.4 BODMAS',q:`सरल कीजिए: ${a} + ${b} × ${c} − ${d} = ?`,...makeOpts(ans,[(a+b)*c-d,a+b*(c-d),ans+4,ans-2],rng),e:`BODMAS से पहले गुणा: ${b}×${c}=${b*c}; फिर ${a}+${b*c}−${d}=${ans}।`};
+  }
+  if(t===4){
+    const r=rInt(12,32,rng), sq=r*r;
+    return {d:'medium',u:'3.5 वर्गमूल',q:`√${sq} का मान कितना होगा?`,...makeOpts(r,[r+2,r-2,r+4,r-1],rng),e:`${r} × ${r} = ${sq}, इसलिए √${sq} = ${r}।`};
+  }
+  if(t===5){
+    const g=rInt(2,8,rng), [p,q]=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[3,7],[5,6]],rng);
+    const a=g*p, b=g*q, lcm=g*p*q;
+    return {d:'medium',u:'3.6 म.स. व ल.स.',q:`संख्याओं ${a} और ${b} का लघुत्तम समापवर्त्य (LCM) क्या होगा?`,...makeOpts(lcm,[g,a*b,lcm+g,lcm-g],rng),e:`${a} व ${b} का म.स. = ${g}; ल.स. = (${a}×${b})/${g} = ${lcm}।`};
+  }
+  if(t===6){
+    const m=rInt(12,40,rng), k=rInt(2,6,rng), nums=shuffle([m-2*k,m-k,m,m+k,m+2*k],rng);
+    return {d:'easy',u:'3.7 औसत',q:`संख्याओं ${nums.join(', ')} का औसत ज्ञात कीजिए:`,...makeOpts(m,[m+k,m-k,m+2,m-2],rng),e:`कुल योग = ${m*5}, औसत = ${m*5} ÷ 5 = ${m}।`};
+  }
+  if(t===7){
+    const p=pick([10,15,20,25,30,40,50,75],rng), n=rInt(2,15,rng)*20, ans=p*n/100;
+    return {d:'easy',u:'3.8 प्रतिशत',q:`${n} का ${p}% कितना होगा?`,...makeOpts(ans,[ans+10,ans+p,Math.max(1,ans-10)],rng),e:`(${n} × ${p}) / 100 = ${ans}।`};
+  }
+  if(t===8){
+    const P=rInt(2,10,rng)*500, R=pick([4,5,6,8,10],rng), T=pick([2,3,4],rng), si=P*R*T/100;
+    return {d:'medium',u:'3.9 साधारण ब्याज',q:`₹${P} का ${R}% वार्षिक दर से ${T} वर्ष का साधारण ब्याज होगा:`,...makeOpts(`₹${si}`,[`₹${si+100}`,`₹${si+P/20}`,`₹${Math.max(50,si-100)}`],rng),e:`SI = (P×R×T)/100 = (${P}×${R}×${T})/100 = ₹${si}।`};
+  }
+  if(t===9){
+    const cp=rInt(2,12,rng)*100, pct=pick([10,15,20,25],rng), sp=cp+cp*pct/100;
+    return {d:'medium',u:'3.10 लाभ-हानि',q:`एक वस्तु ₹${cp} में खरीदकर ₹${sp} में बेची गई। लाभ प्रतिशत है:`,...makeOpts(`${pct}%`,[`${pct+5}%`,`${pct-5}%`,`${pct*2}%`],rng),e:`लाभ = ₹${sp-cp}; लाभ% = (${sp-cp}/${cp})×100 = ${pct}%।`};
+  }
+  if(t===10){
+    const [a,b]=pick([[2,3],[3,4],[3,5],[2,5],[4,5]],rng), k=rInt(4,12,rng)*10, tot=(a+b)*k, ans=b*k;
+    return {d:'medium',u:'3.11 अनुपात',q:`₹${tot} को ${a}:${b} के अनुपात में बाँटने पर बड़ा हिस्सा होगा:`,...makeOpts(`₹${ans}`,[`₹${a*k}`,`₹${ans+k}`,`₹${tot/2}`],rng),e:`कुल भाग = ${a+b}; 1 भाग = ${k}; बड़ा हिस्सा (${b} भाग) = ₹${ans}।`};
+  }
+  if(t===11){
+    const sp=pick([30,40,45,50,60],rng), hr=rInt(2,6,rng), dist=sp*hr;
+    return {d:'easy',u:'3.12 चाल-समय-दूरी',q:`एक बस ${sp} किमी/घंटा की चाल से ${hr} घंटे में कितनी दूरी तय करेगी?`,...makeOpts(`${dist} किमी`,[`${dist+sp} किमी`,`${dist-sp} किमी`,`${sp+hr} किमी`],rng),e:`दूरी = चाल × समय = ${sp} × ${hr} = ${dist} किमी।`};
+  }
+  if(t===12){
+    const p=rInt(5,18,rng), c1=rInt(3,7,rng), c2=c1+rInt(2,5,rng), ans=c2*p;
+    return {d:'easy',u:'3.13 ऐकिक नियम',q:`यदि ${c1} कॉपियों का मूल्य ₹${c1*p} है, तो ${c2} कॉपियों का मूल्य होगा:`,...makeOpts(`₹${ans}`,[`₹${ans+p}`,`₹${ans-p}`,`₹${c1*p+c2}`],rng),e:`1 कॉपी = ₹${p}; अतः ${c2} कॉपियाँ = ${c2}×${p} = ₹${ans}।`};
+  }
+  if(t===13){
+    const L=rInt(8,22,rng), B=rInt(4,11,rng), ans=2*(L+B);
+    return {d:'easy',u:'3.14 परिमाप',q:`एक आयत की लंबाई ${L} सेमी व चौड़ाई ${B} सेमी है। इसका परिमाप है:`,...makeOpts(`${ans} सेमी`,[`${L*B} सेमी`,`${L+B} सेमी`,`${ans+4} सेमी`],rng),e:`आयत का परिमाप = 2(लंबाई + चौड़ाई) = 2(${L}+${B}) = ${ans} सेमी।`};
+  }
+  if(t===14){
+    const s=rInt(3,9,rng), v=s*s*s;
+    return {d:'medium',u:'3.15 आयतन',q:`${s} सेमी भुजा वाले घन का आयतन कितना होगा?`,...makeOpts(`${v} घन सेमी`,[`${6*s*s} घन सेमी`,`${s*s} घन सेमी`,`${v+10} घन सेमी`],rng),e:`घन का आयतन = भुजा³ = ${s}×${s}×${s} = ${v} घन सेमी।`};
+  }
+  const h1=rInt(7,9,rng), m1=pick([10,15,20,30],rng), dh=rInt(1,3,rng), dm=pick([15,20,25],rng);
+  const tot=h1*60+m1+dh*60+dm, fh=Math.floor(tot/60), fm=tot%60;
+  const ans=`${fh}:${String(fm).padStart(2,'0')}`;
+  return {d:'medium',u:'3.16 समय',q:`एक रेलगाड़ी सुबह ${h1}:${String(m1).padStart(2,'0')} बजे चली और ${dh} घंटे ${dm} मिनट बाद पहुँची। पहुँचने का समय:`,...makeOpts(ans,[`${fh}:${String((fm+10)%60).padStart(2,'0')}`,`${fh+1}:${String(fm).padStart(2,'0')}`,`${fh-1}:${String(fm).padStart(2,'0')}`],rng),e:`${h1}:${String(m1).padStart(2,'0')} + ${dh} घंटा ${dm} मिनट = ${ans} बजे।`};
+}
+
+function genP2Math(idx, rng){
+  const t = idx % 10;
+  if(t===0){
+    const a=rInt(2,5,rng), m=rInt(2,5,rng), n=rInt(3,6,rng);
+    return {d:'easy',u:'घातांक (इकाई 2)',q:`${a}^${m} × ${a}^${n} का मान किसके बराबर है?`,...makeOpts(`${a}^${m+n}`,[`${a}^${m*n}`,`${a*2}^${m+n}`,`${a}^${Math.abs(m-n)}`],rng),e:`समान आधार गुणा होने पर घातें जुड़ती हैं: ${m}+${n}=${m+n}।`};
+  }
+  if(t===1){
+    const a=rInt(2,7,rng), x=rInt(3,12,rng), b=rInt(4,15,rng), c=a*x+b;
+    return {d:'easy',u:'सरल समीकरण',q:`यदि ${a}x + ${b} = ${c}, तो x का मान होगा:`,...makeOpts(x,[x+2,x-1,x+4],rng),e:`${a}x = ${c} − ${b} = ${c-b} ⇒ x = ${x}।`};
+  }
+  if(t===2){
+    const a=rInt(3,9,rng), b=rInt(2,6,rng), ans=4*a*b;
+    return {d:'hard',u:'सर्वसमिका',q:`(${a} + ${b})² − (${a} − ${b})² का मान ज्ञात कीजिए:`,...makeOpts(ans,[2*(a*a+b*b),a*b*2,ans+4],rng),e:`(a+b)² − (a−b)² = 4ab = 4×${a}×${b} = ${ans}।`};
+  }
+  if(t===3){
+    const a=rInt(2,10,rng), d=rInt(2,6,rng), n=rInt(6,12,rng), ans=a+(n-1)*d;
+    return {d:'medium',u:'समान्तर श्रेढ़ी',q:`AP: ${a}, ${a+d}, ${a+2*d}, ... का ${n}वाँ पद क्या है?`,...makeOpts(ans,[ans+d,ans-d,a+n*d],rng),e:`aₙ = a + (n−1)d = ${a} + ${n-1}×${d} = ${ans}।`};
+  }
+  if(t===4){
+    const P=pick([10000,20000,40000],rng), R=pick([5,10],rng), amt=Math.round(P*(1+R/100)*(1+R/100)), ci=amt-P;
+    return {d:'hard',u:'चक्रवृद्धि ब्याज',q:`₹${P} पर ${R}% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज होगा:`,...makeOpts(`₹${ci}`,[`₹${P*R*2/100}`,`₹${ci+100}`,`₹${ci+250}`],rng),e:`मिश्रधन = ₹${amt}; अतः CI = ${amt} − ${P} = ₹${ci}।`};
+  }
+  if(t===5){
+    const P=pick([4000,8000,10000],rng), R=pick([5,10],rng), ans=Math.round(P*(1+R/100)*(1+R/100));
+    return {d:'medium',u:'जनसंख्या वृद्धि',q:`एक कस्बे की जनसंख्या ${P} है। ${R}% वार्षिक वृद्धि से 2 वर्ष बाद जनसंख्या होगी:`,...makeOpts(ans,[P+2*P*R/100,ans+100,ans-100],rng),e:`नई जनसंख्या = ${P}×(1+${R}/100)² = ${ans}।`};
+  }
+  if(t===6){
+    const A=rInt(35,75,rng), B=rInt(35,70,rng), C=180-A-B;
+    return {d:'easy',u:'त्रिभुज कोण',q:`किसी त्रिभुज के दो कोण ${A}° व ${B}° हैं। तीसरा कोण कितना होगा?`,...makeOpts(`${C}°`,[`${C+10}°`,`${180-A}°`,`${C-10}°`],rng),e:`तीसरा कोण = 180° − (${A}° + ${B}°) = ${C}°।`};
+  }
+  if(t===7){
+    const a=rInt(6,16,rng)*2, b=rInt(4,12,rng)*2, h=rInt(5,12,rng), ans=0.5*(a+b)*h;
+    return {d:'medium',u:'समलम्ब क्षेत्रफल',q:`समलम्ब चतुर्भुज की समांतर भुजाएँ ${a} सेमी व ${b} सेमी और ऊँचाई ${h} सेमी है। क्षेत्रफल होगा:`,...makeOpts(`${ans} वर्ग सेमी`,[`${(a+b)*h} वर्ग सेमी`,`${ans+h} वर्ग सेमी`,`${a*h} वर्ग सेमी`],rng),e:`क्षेत्रफल = ½(a+b)×h = ½(${a}+${b})×${h} = ${ans} वर्ग सेमी।`};
+  }
+  if(t===8){
+    const r=pick([7,14],rng), h=rInt(5,10,rng), v=22*(r/7)*r*h;
+    return {d:'hard',u:'बेलन का आयतन',q:`त्रिज्या ${r} सेमी और ऊँचाई ${h} सेमी वाले लंबवृत्तीय बेलन का आयतन (π=22/7):`,...makeOpts(`${v} घन सेमी`,[`${v*2} घन सेमी`,`${Math.round(v/2)} घन सेमी`,`${2*22*(r/7)*h} घन सेमी`],rng),e:`V = πr²h = (22/7)×${r}×${r}×${h} = ${v} घन सेमी।`};
+  }
+  const m=rInt(10,30,rng), k=rInt(2,5,rng), xs=shuffle([m-2*k,m-k,m,m+k,m+2*k],rng);
+  return {d:'easy',u:'सांख्यिकी (माध्य)',q:`आँकड़ों ${xs.join(', ')} का समांतर माध्य होगा:`,...makeOpts(m,[m+k,m-k,m+1],rng),e:`माध्य = योग / संख्या = ${m*5}/5 = ${m}।`};
+}
+
+function genP2Sci(idx, rng){
+  const t = idx % 10;
+  if(t===0){
+    const I=rInt(2,7,rng), R=rInt(4,12,rng), V=I*R;
+    return {d:'easy',u:'ओम का नियम',q:`${R} Ω के प्रतिरोध में ${I} A की धारा प्रवाहित होने पर विभवांतर (V) होगा:`,...makeOpts(`${V} V`,[`${I+R} V`,`${V+R} V`,`${R} V`],rng),e:`ओम के नियम V = I×R से ${I}×${R} = ${V} V।`};
+  }
+  if(t===1){
+    const V=pick([12,24,100,220],rng), I=rInt(2,5,rng), P=V*I;
+    return {d:'medium',u:'विद्युत शक्ति',q:`यदि कोई उपकरण ${V} V पर ${I} A धारा ले, तो उसकी शक्ति (Power) क्या है?`,...makeOpts(`${P} W`,[`${V+I} W`,`${P/2} W`,`${P+50} W`],rng),e:`P = V×I = ${V}×${I} = ${P} वाट (W)।`};
+  }
+  if(t===2){
+    const R1=rInt(3,15,rng), R2=rInt(4,18,rng), ans=R1+R2;
+    return {d:'easy',u:'श्रेणी क्रम',q:`${R1} Ω और ${R2} Ω के प्रतिरोध श्रेणीक्रम में जुड़े हैं। तुल्य प्रतिरोध:`,...makeOpts(`${ans} Ω`,[`${Math.abs(R1-R2)} Ω`,`${ans+2} Ω`,`${R1*R2} Ω`],rng),e:`श्रेणीक्रम में R = R₁ + R₂ = ${R1}+${R2} = ${ans} Ω।`};
+  }
+  if(t===3){
+    const k=rInt(3,12,rng), R=2*k;
+    return {d:'medium',u:'समांतर क्रम',q:`${R} Ω के दो समान प्रतिरोध समांतर क्रम में जुड़े हों, तो तुल्य प्रतिरोध:`,...makeOpts(`${k} Ω`,[`${R*2} Ω`,`${R} Ω`,`${k+2} Ω`],rng),e:`समान दो प्रतिरोधों के समांतर संयोजन का मान R/2 = ${R}/2 = ${k} Ω।`};
+  }
+  if(t===4){
+    const f=rInt(10,30,rng), R=2*f;
+    return {d:'easy',u:'गोलीय दर्पण',q:`एक गोलीय दर्पण की वक्रता त्रिज्या ${R} सेमी है। इसकी फोकस दूरी होगी:`,...makeOpts(`${f} सेमी`,[`${R*2} सेमी`,`${R} सेमी`,`${f+5} सेमी`],rng),e:`f = R/2 = ${R}/2 = ${f} सेमी।`};
+  }
+  if(t===5){
+    const C=pick([0,15,20,25,30,35,40,100],rng), F=C*9/5+32;
+    return {d:'medium',u:'ताप रूपांतरण',q:`${C}°C तापमान का फ़ारेनहाइट (°F) पैमाने पर मान होगा:`,...makeOpts(`${F}°F`,[`${F+10}°F`,`${C+32}°F`,`${Math.max(0,F-9)}°F`],rng),e:`F = (9/5)C + 32 = (9/5)×${C} + 32 = ${F}°F।`};
+  }
+  if(t===6){
+    const s=rInt(5,18,rng), tm=rInt(4,10,rng), d=s*tm;
+    return {d:'easy',u:'गति व दूरी',q:`एक पिंड ${s} मी/से की चाल से ${tm} सेकंड में कितनी दूरी तय करेगा?`,...makeOpts(`${d} मी.`,[`${s+tm} मी.`,`${d+s} मी.`,`${d-tm} मी.`],rng),e:`दूरी = चाल × समय = ${s}×${tm} = ${d} मी.।`};
+  }
+  if(t===7){
+    const tm=pick([2,3,4],rng), d=340*tm/2;
+    return {d:'hard',u:'प्रतिध्वनि (Echo)',q:`वायु में ध्वनि की चाल 340 मी/से है। ${tm} सेकंड बाद प्रतिध्वनि सुनने पर परावर्तक की दूरी:`,...makeOpts(`${d} मी.`,[`${d*2} मी.`,`${d+100} मी.`,`${340} मी.`],rng),e:`जाने-आने में 2d समय लगता है, अतः d = (340×${tm})/2 = ${d} मी.।`};
+  }
+  if(t===8){
+    const m=rInt(3,12,rng), a=rInt(2,8,rng), F=m*a;
+    return {d:'easy',u:'बल (न्यूटन)',q:`${m} किग्रा द्रव्यमान पर ${a} मी/से² का त्वरण उत्पन्न करने हेतु आवश्यक बल:`,...makeOpts(`${F} N`,[`${m+a} N`,`${F+m} N`,`${F-a} N`],rng),e:`F = m × a = ${m} × ${a} = ${F} न्यूटन।`};
+  }
+  const F=rInt(10,30,rng), d=rInt(3,9,rng), W=F*d;
+  return {d:'easy',u:'कार्य',q:`${F} N का बल वस्तु को बल की दिशा में ${d} मीटर विस्थापित करे, तो किया गया कार्य:`,...makeOpts(`${W} जूल`,[`${F+d} जूल`,`${W+10} जूल`,`${W-F} जूल`],rng),e:`कार्य W = बल × विस्थापन = ${F} × ${d} = ${W} जूल।`};
+}
+
+// ========== EXAM BUILDER ==========
+function buildExam(stream, setNum){
+  const seed = (stream==='p1'?1000:(stream==='p2_ms'?2000:3000)) + setNum*97;
+  const rng = mulberry32(seed);
+  if(stream==='p1'){
+    const mathQs = [];
+    for(let i=0;i<16;i++) mathQs.push(genP1Math((i+setNum)%16, rng));
+    mathQs.push(...shuffle(Q.p1_math_ped, rng).slice(0,4));
+    return {
+      stream, setNum, title:`CGTET Paper I (Primary) — मॉक सेट ${setNum}`,
+      durationMin: 100,
+      sections: [
+        {name:'बाल विकास एवं शिक्षाशास्त्र', lang:'hi-IN', qs: shuffle(Q.p1_cdp, rng)},
+        {name:'भाषा-1: हिन्दी', lang:'hi-IN', qs: shuffle(Q.p1_hi, rng)},
+        {name:'भाषा-2: अंग्रेज़ी', lang:'en-IN', qs: Q.p1_en.slice(0,10).concat(shuffle(Q.p1_en.slice(10), rng))},
+        {name:'गणित', lang:'hi-IN', qs: shuffle(mathQs, rng)},
+        {name:'पर्यावरण अध्ययन', lang:'hi-IN', qs: shuffle(Q.p1_evs, rng)}
+      ]
+    };
+  }
+  const p2Math = [];
+  for(let i=0;i<16;i++) p2Math.push(genP2Math(i+setNum, rng));
+  p2Math.push(...shuffle(Q.p2_math_ped, rng).slice(0,4));
+  const p2Sci = [];
+  for(let i=0;i<10;i++) p2Sci.push(genP2Sci(i+setNum, rng));
+  p2Sci.push(...shuffle(Q.p2_sci, rng));
+  if(stream==='p2_ms'){
+    return {
+      stream, setNum, title:`CGTET Paper II (गणित एवं विज्ञान) — मॉक सेट ${setNum}`,
+      durationMin: 90,
+      sections: [
+        {name:'बाल विकास (11–14 वर्ष)', lang:'hi-IN', qs: shuffle(Q.p2_cdp, rng)},
+        {name:'भाषा-1: हिन्दी', lang:'hi-IN', qs: shuffle(Q.p2_hi, rng)},
+        {name:'भाषा-2: अंग्रेज़ी', lang:'en-IN', qs: Q.p2_en.slice(0,9).concat(shuffle(Q.p2_en.slice(9), rng))},
+        {name:'गणित', lang:'hi-IN', qs: shuffle(p2Math, rng)},
+        {name:'विज्ञान', lang:'hi-IN', qs: shuffle(p2Sci, rng)}
+      ]
+    };
+  }
+  return {
+    stream, setNum, title:`CGTET Paper II (सामाजिक विज्ञान) — मॉक सेट ${setNum}`,
+    durationMin: 75,
+    sections: [
+      {name:'बाल विकास (11–14 वर्ष)', lang:'hi-IN', qs: shuffle(Q.p2_cdp, rng)},
+      {name:'भाषा-1: हिन्दी', lang:'hi-IN', qs: shuffle(Q.p2_hi, rng)},
+      {name:'भाषा-2: अंग्रेज़ी', lang:'en-IN', qs: Q.p2_en.slice(0,9).concat(shuffle(Q.p2_en.slice(9), rng))},
+      {name:'सामाजिक विज्ञान (सभी 13 इकाइयाँ)', lang:'hi-IN', qs: shuffle(Q.p2_ss, rng)}
+    ]
+  };
+}
+
+// ========== NAVIGATION & UI HELPERS ==========
+function showView(id){
+  stopTTS();
+  ['view-home','view-mouse','view-p1-hub','view-p2-streams','view-p2-hub','view-instructions','view-exam','view-result','view-progress']
+    .forEach(v => document.getElementById(v).classList.toggle('hidden', v!==id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+  clearInterval(timerId);
+  updateMouseBadge();
+  showView('view-home');
+}
+function setFont(delta, reset){
+  fontScale = reset ? 1 : Math.min(1.32, Math.max(0.88, fontScale + delta));
+  document.documentElement.style.setProperty('--fs', (16*fontScale).toFixed(1)+'px');
+}
+function setMode(m){
+  examMode = m;
+  ['p1','p2'].forEach(p=>{
+    const t=document.getElementById(p+'-mode-timed'), f=document.getElementById(p+'-mode-free');
+    if(t&&f){ t.classList.toggle('active', m==='timed'); f.classList.toggle('active', m==='free'); }
+  });
+}
+function streamName(st){
+  return st==='p1'?'Paper I (Primary)':(st==='p2_ms'?'Paper II (गणित एवं विज्ञान)':'Paper II (सामाजिक विज्ञान)');
+}
+function bestFor(stream, setNum){
+  const list = state.attempts.filter(a=>a.stream===stream && a.setNum===setNum);
+  if(!list.length) return null;
+  return list.reduce((b,c)=> c.pct>b.pct ? c : b, list[0]);
+}
+
+// ========== MOUSE PRACTICE ==========
+function updateMouseBadge(){
+  const done = Object.values(state.mouse).filter(Boolean).length;
+  const b = document.getElementById('mouse-badge');
+  const t = document.getElementById('mouse-top-status');
+  if(b) b.textContent = `Step 1 · ${done}/4 पूर्ण`;
+  if(t) t.textContent = `${done}/4 अभ्यास पूर्ण`;
+  [1,2,3,4].forEach(i=>{
+    const p=document.getElementById(`m${i}-pill`);
+    if(p){ p.className = 'pill ' + (state.mouse[i]?'pill-green':'pill-blue'); }
+  });
+}
+function doneMouse(n){
+  state.mouse[n]=true;
+  saveState();
+  updateMouseBadge();
+}
+function openMouse(){ showView('view-mouse'); initMouse(); }
+function initMouse(){
+  // 1. Hover
+  const ha = document.getElementById('hover-arena'); ha.innerHTML='';
+  const icons = ['⭐','🍎','🌸','🎈','🏆'];
+  let hovered = new Set();
+  icons.forEach((ic,i)=>{
+    const d = document.createElement('div'); d.className='hover-dot'; d.textContent=ic;
+    d.addEventListener('mouseenter', ()=>{
+      if(!d.classList.contains('done')){
+        d.classList.add('done'); hovered.add(i);
+        if(hovered.size===icons.length) doneMouse(1);
+      }
+    });
+    d.addEventListener('click', ()=>{
+      d.classList.add('done'); hovered.add(i);
+      if(hovered.size===icons.length) doneMouse(1);
+    });
+    ha.appendChild(d);
+  });
+  // 2. Click 1..8
+  const ca = document.getElementById('click-arena'); ca.innerHTML='';
+  document.getElementById('m2-msg').textContent='';
+  mouseClickNext = 1;
+  const nums = shuffle([1,2,3,4,5,6,7,8], mulberry32(Date.now()));
+  nums.forEach(num=>{
+    const b = document.createElement('button');
+    b.className='click-num'+(num===1?' next':'');
+    b.textContent=num; b.dataset.n=num;
+    b.onclick=()=>{
+      if(num===mouseClickNext){
+        b.classList.remove('next'); b.classList.add('done');
+        mouseClickNext++;
+        if(mouseClickNext>8){
+          document.getElementById('m2-msg').textContent='शाबाश! सभी 8 बॉक्स क्रम से क्लिक किए।';
+          doneMouse(2);
+        } else {
+          ca.querySelectorAll('.click-num').forEach(x=>x.classList.toggle('next', Number(x.dataset.n)===mouseClickNext));
+        }
+      }
+    };
+    ca.appendChild(b);
+  });
+  // 3. Select
+  const opts=['मुंबई','नई दिल्ली','कोलकाता','चेन्नई'];
+  mouseSelAns=-1;
+  const mo=document.getElementById('m3-opts'); mo.innerHTML='';
+  opts.forEach((op,i)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn'; b.style.minHeight='44px'; b.style.padding='8px 12px';
+    b.innerHTML=`<span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${esc(op)}</span>`;
+    b.onclick=()=>{
+      mouseSelAns=i;
+      mo.querySelectorAll('.opt-btn').forEach((x,j)=>x.classList.toggle('selected',j===i));
+    };
+    mo.appendChild(b);
+  });
+  document.getElementById('scroll-box').scrollTop = 0;
+  updateMouseBadge();
+}
+function checkMouseSelect(){
+  if(mouseSelAns===1){ alert('बहुत बढ़िया! सही उत्तर "नई दिल्ली" चुना गया।'); doneMouse(3); }
+  else if(mouseSelAns===-1){ alert('कृपया पहले किसी एक विकल्प पर क्लिक करें।'); }
+  else { alert('एक बार फिर प्रयास करें! भारत की राजधानी "नई दिल्ली" है।'); }
+}
+
+// ========== HUBS ==========
+function renderSetGrid(containerId, stream, btnClass){
+  const g = document.getElementById(containerId); g.innerHTML='';
+  for(let i=1;i<=10;i++){
+    const b = bestFor(stream, i);
+    const card = document.createElement('div'); card.className='set-card';
+    card.innerHTML = `
+      <div>
+        <h3>मॉक सेट ${i}</h3>
+        <div class="set-info">${b ? `सर्वश्रेष्ठ: <strong>${b.score}/${b.total} (${b.pct}%)</strong>` : 'अभी तक हल नहीं किया गया'}</div>
+      </div>
+      <button class="btn ${btnClass} btn-sm" onclick="prepareExam('${stream}',${i})">${b?'दोबारा दें →':'शुरू करें →'}</button>
+    `;
+    g.appendChild(card);
+  }
+}
+function openPaper1Hub(){
+  currentStream='p1';
+  renderSetGrid('p1-sets','p1','btn-primary');
+  setMode(examMode);
+  showView('view-p1-hub');
+}
+function openPaper2Streams(){ showView('view-p2-streams'); }
+function openPaper2Hub(stream){
+  currentStream=stream;
+  const isMS = stream==='p2_ms';
+  document.getElementById('p2-hub-pill').textContent = isMS ? 'Paper II · गणित एवं विज्ञान' : 'Paper II · सामाजिक विज्ञान';
+  document.getElementById('p2-hub-title').textContent = isMS ? '🔬 गणित एवं विज्ञान (कक्षा 6–8)' : '🌍 सामाजिक विज्ञान (कक्षा 6–8)';
+  document.getElementById('p2-hub-desc').textContent = isMS
+    ? '5 खंड (बाल विकास, हिन्दी, English Prose+Poem, गणित, विज्ञान) · 10 मॉक सेट।'
+    : '4 खंड (बाल विकास, हिन्दी, English Prose+Poem, सामाजिक विज्ञान — सभी 13 इकाइयाँ) · 10 मॉक सेट।';
+  const chips = isMS
+    ? ['बाल विकास (15)','हिन्दी (15)','English (15)','गणित (20)','विज्ञान (20)']
+    : ['बाल विकास (15)','हिन्दी (15)','English (15)','सामाजिक विज्ञान (28)'];
+  document.getElementById('p2-hub-chips').innerHTML = chips.map(c=>`<span class="sec-chip">${c}</span>`).join('');
+  renderSetGrid('p2-sets', stream, isMS?'btn-green':'btn-amber');
+  setMode(examMode);
+  showView('view-p2-hub');
+}
+function exitToHub(){
+  clearInterval(timerId);
+  if(currentStream==='p1') openPaper1Hub();
+  else openPaper2Hub(currentStream);
+}
+
+// ========== INSTRUCTIONS & EXAM ==========
+function prepareExam(stream, setNum){
+  currentStream = stream; currentSet = setNum;
+  activeExam = buildExam(stream, setNum);
+  const total = activeExam.sections.reduce((s,sec)=>s+sec.qs.length, 0);
+  document.getElementById('ins-badge').textContent = streamName(stream);
+  document.getElementById('ins-title').textContent = activeExam.title;
+  document.getElementById('ins-meta').textContent = `कुल प्रश्न: ${total} · कुल अंक: ${total} · समय: ${examMode==='timed'?activeExam.durationMin+' मिनट':'बिना समय-सीमा'}`;
+  let rows = '<tr><th>खंड</th><th>विषय</th><th>प्रश्न</th><th>अंक</th></tr>';
+  activeExam.sections.forEach((sec,i)=>{ rows += `<tr><td>${i+1}</td><td>${esc(sec.name)}</td><td>${sec.qs.length}</td><td>${sec.qs.length}</td></tr>`; });
+  rows += `<tr><th colspan="2">कुल</th><th>${total}</th><th>${total}</th></tr>`;
+  document.getElementById('ins-table').innerHTML = rows;
+  document.getElementById('ins-agree').checked = false;
+  showView('view-instructions');
+}
+function beginExam(){
+  if(!document.getElementById('ins-agree').checked){
+    alert('कृपया आगे बढ़ने से पहले निर्देश सहमति वाले बॉक्स पर टिक करें।');
+    return;
+  }
+  activeExam.sections.forEach(sec=>{
+    sec.resp = sec.qs.map(()=>({sel:-1, rev:false, vis:false}));
+  });
+  curSec=0; curQ=0; paused=false; elapsedSecs=0;
+  secsLeft = activeExam.durationMin * 60;
+  document.getElementById('ex-title').textContent = activeExam.title;
+  document.getElementById('ex-sub').textContent = examMode==='timed' ? 'समयबद्ध मोड' : 'आरामदायक मोड (बिना समय-सीमा)';
+  document.getElementById('btn-pause').classList.toggle('hidden', examMode!=='timed');
+  document.getElementById('btn-pause').textContent = '⏸ रोकें';
+  clearInterval(timerId);
+  if(examMode==='timed'){
+    updateTimer();
+    timerId = setInterval(()=>{
+      if(!paused){
+        secsLeft--; elapsedSecs++;
+        updateTimer();
+        if(secsLeft<=0){ clearInterval(timerId); finalizeExam(); }
+      }
+    }, 1000);
+  } else {
+    document.getElementById('ex-timer').textContent = 'बिना समय-सीमा';
+    document.getElementById('ex-timer').classList.remove('warn');
+    timerId = setInterval(()=>{ elapsedSecs++; }, 1000);
+  }
+  showView('view-exam');
+  renderExam();
+}
+function updateTimer(){
+  const m=Math.floor(secsLeft/60), s=secsLeft%60;
+  const el=document.getElementById('ex-timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warn', secsLeft<=300);
+}
+function togglePause(){
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶ पुनः शुरू करें' : '⏸ रोकें';
+}
+function renderExam(){
+  stopTTS();
+  const sec = activeExam.sections[curSec];
+  const r = sec.resp[curQ];
+  r.vis = true;
+  const q = sec.qs[curQ];
+
+  // Tabs
+  const tabs = document.getElementById('ex-tabs'); tabs.innerHTML='';
+  activeExam.sections.forEach((sc,si)=>{
+    const ansCount = sc.resp.filter(x=>x.sel!==-1).length;
+    const b = document.createElement('button');
+    b.className='tab'+(si===curSec?' active':'');
+    b.textContent=`${sc.name} (${ansCount}/${sc.qs.length})`;
+    b.onclick=()=>{ curSec=si; curQ=0; renderExam(); };
+    tabs.appendChild(b);
+  });
+
+  // Question
+  document.getElementById('q-num').textContent = `प्रश्न ${curQ+1} / ${sec.qs.length}`;
+  document.getElementById('q-unit').textContent = q.u || sec.name;
+  const df = document.getElementById('q-diff');
+  df.textContent = diffLabel(q.d);
+  df.className = 'pill '+diffPillClass(q.d);
+
+  const pb = document.getElementById('q-passage');
+  if(q.p){ pb.textContent=q.p; pb.classList.remove('hidden'); }
+  else pb.classList.add('hidden');
+
+  document.getElementById('q-stem').textContent = q.q;
+  const ol = document.getElementById('q-opts'); ol.innerHTML='';
+  q.o.forEach((op,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt-btn'+(r.sel===i?' selected':'');
+    b.innerHTML = `<span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${esc(op)}</span>`;
+    b.onclick=()=>{ r.sel=i; renderExam(); };
+    ol.appendChild(b);
+  });
+
+  // Palette
+  document.getElementById('pal-title').textContent = sec.name;
+  const ansC = sec.resp.filter(x=>x.sel!==-1).length;
+  const revC = sec.resp.filter(x=>x.rev).length;
+  document.getElementById('pal-stats').textContent = `उत्तरित: ${ansC} · समीक्षा: ${revC} · कुल: ${sec.qs.length}`;
+  const pg = document.getElementById('pal-grid'); pg.innerHTML='';
+  sec.resp.forEach((st,i)=>{
+    const pb2 = document.createElement('button');
+    pb2.textContent = i+1;
+    let cls = 'pal-btn';
+    if(st.sel!==-1 && st.rev) cls+=' ans-rev';
+    else if(st.rev) cls+=' rev';
+    else if(st.sel!==-1) cls+=' ans';
+    else if(st.vis) cls+=' not-ans';
+    if(i===curQ) cls+=' cur';
+    pb2.className = cls;
+    pb2.onclick=()=>{ curQ=i; renderExam(); };
+    pg.appendChild(pb2);
+  });
+}
+function nextStep(){
+  const sec = activeExam.sections[curSec];
+  if(curQ < sec.qs.length-1) curQ++;
+  else if(curSec < activeExam.sections.length-1){ curSec++; curQ=0; }
+  renderExam();
+}
+function saveNext(){ nextStep(); }
+function markReviewNext(){
+  activeExam.sections[curSec].resp[curQ].rev = true;
+  nextStep();
+}
+function clearResp(){
+  const r = activeExam.sections[curSec].resp[curQ];
+  r.sel = -1; r.rev = false;
+  renderExam();
+}
+function prevQ(){
+  if(curQ>0) curQ--;
+  else if(curSec>0){ curSec--; curQ = activeExam.sections[curSec].qs.length-1; }
+  renderExam();
+}
+function askSubmit(){
+  let total=0, ans=0, rev=0;
+  activeExam.sections.forEach(sc=>{
+    total+=sc.qs.length;
+    ans+=sc.resp.filter(x=>x.sel!==-1).length;
+    rev+=sc.resp.filter(x=>x.rev).length;
+  });
+  document.getElementById('submit-summary').textContent = `कुल ${total} प्रश्नों में से आपने ${ans} का उत्तर दिया है (${total-ans} छोड़े गए, ${rev} समीक्षा हेतु चिह्नित)।`;
+  document.getElementById('submit-modal').classList.remove('hidden');
+}
+function closeSubmit(){ document.getElementById('submit-modal').classList.add('hidden'); }
+
+// ========== RESULTS & REVIEW ==========
+function finalizeExam(){
+  closeSubmit();
+  clearInterval(timerId);
+  let total=0, correct=0, wrong=0, skip=0;
+  const secRows=[];
+  const diffStats = {easy:{t:0,c:0}, medium:{t:0,c:0}, hard:{t:0,c:0}};
+  activeExam.sections.forEach(sc=>{
+    let st=sc.qs.length, scC=0, scW=0, scS=0;
+    sc.qs.forEach((q,i)=>{
+      total++;
+      const dk = diffStats[q.d] ? q.d : 'medium';
+      diffStats[dk].t++;
+      const sel = sc.resp[i].sel;
+      if(sel===-1){ skip++; scS++; }
+      else if(sel===q.a){ correct++; scC++; diffStats[dk].c++; }
+      else { wrong++; scW++; }
+    });
+    secRows.push({name:sc.name, t:st, c:scC, w:scW, s:scS});
+  });
+  const pct = Math.round((correct/total)*100);
+  const acc = (correct+wrong)>0 ? Math.round((correct/(correct+wrong))*100) : 0;
+
+  state.attempts.unshift({
+    date: new Date().toLocaleDateString('hi-IN'),
+    stream: activeExam.stream,
+    setNum: activeExam.setNum,
+    score: correct, total, pct, acc,
+    timeSec: elapsedSecs
+  });
+  state.attempts = state.attempts.slice(0,50);
+  saveState();
+
+  const statusEl = document.getElementById('res-status');
+  if(pct>=60){ statusEl.textContent='उत्तीर्ण (सामान्य 60%+ मानदंड)'; statusEl.className='pill pill-green'; }
+  else if(pct>=50){ statusEl.textContent='50%+ (आरक्षित वर्ग मानदंड उत्तीर्ण)'; statusEl.className='pill pill-amber'; }
+  else { statusEl.textContent='और अभ्यास की आवश्यकता है'; statusEl.className='pill pill-red'; }
+
+  document.getElementById('res-title').textContent = `${activeExam.title} — परिणाम`;
+  const mins = Math.floor(elapsedSecs/60), ss = elapsedSecs%60;
+  document.getElementById('res-kpis').innerHTML = `
+    <div class="kpi"><div class="val">${correct}/${total}</div><div class="lbl">कुल अंक</div></div>
+    <div class="kpi"><div class="val">${pct}%</div><div class="lbl">प्रतिशत</div></div>
+    <div class="kpi"><div class="val">${acc}%</div><div class="lbl">सटीकता</div></div>
+    <div class="kpi"><div class="val">${wrong}</div><div class="lbl">गलत उत्तर</div></div>
+    <div class="kpi"><div class="val">${mins}:${String(ss).padStart(2,'0')}</div><div class="lbl">लिया गया समय</div></div>
+  `;
+  let stHtml='<tr><th>खंड</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>कुल</th></tr>';
+  secRows.forEach(r=>{ stHtml+=`<tr><td>${esc(r.name)}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td>${r.t}</td></tr>`; });
+  document.getElementById('res-sec-table').innerHTML = stHtml;
+
+  let dtHtml='<tr><th>कठिनाई स्तर</th><th>सही</th><th>कुल</th><th>प्रतिशत</th></tr>';
+  ['easy','medium','hard'].forEach(k=>{
+    const d=diffStats[k];
+    if(d.t>0) dtHtml+=`<tr><td>${diffLabel(k)}</td><td>${d.c}</td><td>${d.t}</td><td>${Math.round(d.c/d.t*100)}%</td></tr>`;
+  });
+  document.getElementById('res-diff-table').innerHTML = dtHtml;
+
+  filterRev('all');
+  showView('view-result');
+}
+function filterRev(mode){
+  ['all','wrong','skip','correct'].forEach(m=>{
+    document.getElementById('rf-'+m).classList.toggle('active', m===mode);
+  });
+  const list = document.getElementById('rev-list'); list.innerHTML='';
+  let n=0;
+  activeExam.sections.forEach(sc=>{
+    sc.qs.forEach((q,i)=>{
+      n++;
+      const sel = sc.resp[i].sel;
+      const status = sel===-1?'skip':(sel===q.a?'correct':'wrong');
+      if(mode!=='all' && status!==mode) return;
+      const div = document.createElement('div'); div.className=`rev-card ${status}`;
+      const badge = status==='correct'?'✓ सही':(status==='wrong'?'✗ गलत':'— छोड़ा गया');
+      div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)">
+          <span><strong>#${n}</strong> · ${esc(sc.name)} (${esc(q.u||'')})</span>
+          <strong>${badge}</strong>
+        </div>
+        <p style="font-weight:700;margin:8px 0">${esc(q.q)}</p>
+        <div style="font-size:.92rem">
+          <div>आपका उत्तर: <strong>${sel===-1?'कोई नहीं':esc(q.o[sel])}</strong></div>
+          <div>सही उत्तर: <strong style="color:var(--green)">${esc(q.o[q.a])}</strong></div>
+        </div>
+        <div class="exp-box"><strong>व्याख्या:</strong> ${esc(q.e)}</div>
+      `;
+      list.appendChild(div);
+    });
+  });
+  if(!list.innerHTML) list.innerHTML='<p style="color:var(--muted)">इस श्रेणी में कोई प्रश्न नहीं है।</p>';
+}
+
+// ========== PROGRESS ==========
+function openProgress(){
+  const mDone = Object.values(state.mouse).filter(Boolean).length;
+  const stats = st=>{
+    const arr = state.attempts.filter(a=>a.stream===st);
+    const best = arr.length ? Math.max(...arr.map(x=>x.pct)) : 0;
+    return `${arr.length} प्रयास · सर्वश्रेष्ठ ${best}%`;
+  };
+  document.getElementById('prog-kpis').innerHTML = `
+    <div class="kpi"><div class="val">${mDone}/4</div><div class="lbl">माउस अभ्यास</div></div>
+    <div class="kpi"><div class="val">${state.attempts.filter(a=>a.stream==='p1').length}</div><div class="lbl">Paper I (${stats('p1')})</div></div>
+    <div class="kpi"><div class="val">${state.attempts.filter(a=>a.stream==='p2_ms').length}</div><div class="lbl">Paper II गणित/विज्ञान (${stats('p2_ms')})</div></div>
+    <div class="kpi"><div class="val">${state.attempts.filter(a=>a.stream==='p2_ss').length}</div><div class="lbl">Paper II सामाजिक वि. (${stats('p2_ss')})</div></div>
+  `;
+  let html='<tr><th>तिथि</th><th>परीक्षा</th><th>सेट</th><th>अंक</th><th>प्रतिशत</th></tr>';
+  if(!state.attempts.length) html+='<tr><td colspan="5" style="color:var(--muted)">अभी तक कोई मॉक टेस्ट पूरा नहीं किया गया है।</td></tr>';
+  state.attempts.forEach(a=>{
+    html+=`<tr><td>${esc(a.date)}</td><td>${esc(streamName(a.stream))}</td><td>सेट ${a.setNum}</td><td>${a.score}/${a.total}</td><td><strong>${a.pct}%</strong></td></tr>`;
+  });
+  document.getElementById('prog-table').innerHTML=html;
+  showView('view-progress');
+}
+function resetProgress(){
+  if(confirm('क्या आप सभी सहेजे गए स्कोर और अभ्यास प्रगति हटाना चाहते हैं?')){
+    state = { mouse:{1:false,2:false,3:false,4:false}, attempts:[] };
+    saveState();
+    openProgress();
+  }
+}
+
+// ========== VOICE READ-ALOUD (TTS) ==========
+function stopTTS(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speaking=false;
+  const b=document.getElementById('btn-tts');
+  if(b){ b.textContent='🔊 आवाज़ में पढ़ें'; b.classList.remove('active'); }
+}
+function toggleTTS(){
+  if(speaking){ stopTTS(); return; }
+  if(!('speechSynthesis' in window)){ alert('इस ब्राउज़र में आवाज़ में पढ़ने की सुविधा उपलब्ध नहीं है।'); return; }
+  let text='', lang='hi-IN';
+  const onExam = !document.getElementById('view-exam').classList.contains('hidden');
+  if(onExam && activeExam){
+    const sec = activeExam.sections[curSec], q = sec.qs[curQ];
+    lang = sec.lang || 'hi-IN';
+    text = q.q + ' ... ' + q.o.map((op,i)=>`${String.fromCharCode(65+i)}: ${op}`).join(' ... ');
+  } else {
+    text = 'सीजीटीईटी 2026–27 शिक्षक पात्रता परीक्षा अभ्यास केंद्र। पहले माउस का अभ्यास करें, फिर अपनी परीक्षा चुनें।';
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = 0.92;
+  u.onend = stopTTS; u.onerror = stopTTS;
+  speaking=true;
+  const b=document.getElementById('btn-tts');
+  b.textContent='⏹ पढ़ना बंद करें'; b.classList.add('active');
+  window.speechSynthesis.speak(u);
+}
+
+// INIT
+updateMouseBadge();
+</script>
+</body>
+</html>
